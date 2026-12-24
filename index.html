@@ -791,6 +791,8 @@
             image-rendering: pixelated;
             object-fit: contain;
         }
+        .conn-device-icon.conn-watch { border-color: var(--red); }
+        .conn-device-icon.conn-phone { border-color: var(--gold); }
 
         .conn-device-label {
             font-weight: 700;
@@ -1020,6 +1022,7 @@
             font-size: 14px;
             line-height: 1.8;
         }
+        .legal-note { margin-top: 15px; }
 
         .legal-card ul {
             list-style: none;
@@ -1572,7 +1575,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
 
         <div class="connection-diagram">
             <div class="conn-device" data-anim>
-                <div class="conn-device-icon" style="border-color: var(--red);">
+                <div class="conn-device-icon conn-watch">
                     <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/6.gif" alt="Charizard" width="80" height="80" loading="lazy" decoding="async">
                 </div>
                 <div class="conn-device-label">WearOS</div>
@@ -1595,7 +1598,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
             </div>
 
             <div class="conn-device" data-anim>
-                <div class="conn-device-icon" style="border-color: var(--gold);">
+                <div class="conn-device-icon conn-phone">
                     <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/150.gif" alt="Mewtwo" width="80" height="80" loading="lazy" decoding="async">
                 </div>
                 <div class="conn-device-label">Android</div>
@@ -1828,7 +1831,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
                     <li data-i18n="legal_ip_3">Game Freak Inc.</li>
                     <li data-i18n="legal_ip_4">Creatures Inc.</li>
                 </ul>
-                <p style="margin-top: 15px;" data-i18n="legal_ip_noaffil">Este proyecto NO esta afiliado, patrocinado, respaldado ni aprobado por ninguna de estas empresas.</p>
+                <p class="legal-note" data-i18n="legal_ip_noaffil">Este proyecto NO esta afiliado, patrocinado, respaldado ni aprobado por ninguna de estas empresas.</p>
             </div>
 
             <div class="legal-card" data-anim>
