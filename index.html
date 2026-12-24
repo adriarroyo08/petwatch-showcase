@@ -17,10 +17,24 @@
     <meta name="twitter:title" content="PokemonPet — Tu Mascota Virtual Pokemon" />
     <meta name="twitter:description" content="Cuida, entrena y lucha con tus Pokemon desde tu smartwatch." />
     <meta name="twitter:image" content="https://pokepet.automatito.win/og-image.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://raw.githubusercontent.com">
+    <link rel="preload" href="fonts/orbitron-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <style>
+        /* ========== TIPOGRAFÍAS (en local: la CSP no permite Google Fonts) ========== */
+        @font-face {
+            font-family: 'Inter';
+            font-weight: 300 900;
+            font-display: swap;
+            src: url(fonts/inter-latin.woff2) format('woff2');
+        }
+        @font-face {
+            font-family: 'Orbitron';
+            font-weight: 700 900;
+            font-display: swap;
+            src: url(fonts/orbitron-latin.woff2) format('woff2');
+        }
+
         /* ========== RESET & BASE ========== */
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -303,7 +317,9 @@
         .hero-sprites-row {
             display: flex;
             justify-content: center;
+            flex-wrap: wrap;
             gap: 10px;
+            min-height: 50px;
             margin-top: 50px;
             animation: fadeInUp 0.8s ease-out 0.8s both;
         }
@@ -312,6 +328,7 @@
             width: 50px;
             height: 50px;
             image-rendering: pixelated;
+            object-fit: contain;
             opacity: 0.5;
             transition: all 0.3s;
             filter: grayscale(0.5);
@@ -364,6 +381,7 @@
             height: 80px;
             margin: 0 auto 20px;
             image-rendering: pixelated;
+            object-fit: contain;
             filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3));
         }
 
@@ -457,6 +475,7 @@
             width: 120px;
             height: 120px;
             image-rendering: pixelated;
+            object-fit: contain;
             animation: spriteBounce 2.5s ease-in-out infinite;
             z-index: 2;
             position: relative;
@@ -729,6 +748,7 @@
             width: 80px;
             height: 80px;
             image-rendering: pixelated;
+            object-fit: contain;
         }
 
         .conn-device-label {
@@ -833,6 +853,7 @@
             width: 64px;
             height: 64px;
             image-rendering: pixelated;
+            object-fit: contain;
             flex-shrink: 0;
             filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.2));
         }
@@ -1201,6 +1222,7 @@
             .connection-diagram { flex-direction: column; }
             .conn-arrows { min-width: auto; }
             .hero { padding-top: 100px; }
+            .concept-card, .feature-card, .legal-card, .download-card, .conn-device-icon { backdrop-filter: none; }
             .watch-mockup { width: 220px; height: 220px; }
             .phone-mockup { width: 240px; height: 480px; }
         }
@@ -1250,7 +1272,7 @@
             <a href="#download" class="btn btn-primary" data-i18n="hero_btn_download">Descargar gratis</a>
             <a href="#concept" class="btn btn-secondary" data-i18n="hero_btn_explore">Explorar</a>
         </div>
-        <img class="hero-sprite" id="hero-sprite" src="" alt="Pokemon Sprite">
+        <img class="hero-sprite" id="hero-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/94.gif" alt="Gengar" width="180" height="180" fetchpriority="high">
         <div class="hero-sprites-row" id="hero-sprites-row"></div>
     </div>
 </section>
@@ -1352,22 +1374,22 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
         <p class="section-subtitle" data-i18n="concept_subtitle">Una experiencia Tamagotchi con el universo Pokemon. Cuida, entrena y lucha desde tu smartwatch.</p>
         <div class="concept-grid">
             <div class="concept-card" data-anim>
-                <img class="concept-icon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/oran-berry.png" alt="Feed">
+                <img class="concept-icon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/oran-berry.png" alt="Feed" width="80" height="80" loading="lazy" decoding="async">
                 <h3 data-i18n="concept_feed_title">Alimenta</h3>
                 <p data-i18n="concept_feed_desc">Cuida el hambre y la salud de tus Pokemon con bayas y objetos. El sistema de hambre afecta la regeneracion de vida.</p>
             </div>
             <div class="concept-card" data-anim>
-                <img class="concept-icon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png" alt="Train">
+                <img class="concept-icon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png" alt="Train" width="80" height="80" loading="lazy" decoding="async">
                 <h3 data-i18n="concept_train_title">Entrena</h3>
                 <p data-i18n="concept_train_desc">Gana experiencia caminando en la vida real. Cada 10 pasos = 1 XP. Sube de nivel y evoluciona a tus Pokemon.</p>
             </div>
             <div class="concept-card" data-anim>
-                <img class="concept-icon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="Battle">
+                <img class="concept-icon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="Battle" width="80" height="80" loading="lazy" decoding="async">
                 <h3 data-i18n="concept_battle_title">Lucha</h3>
                 <p data-i18n="concept_battle_desc">Batallas por turnos con sistema completo de tipos, STAB, criticos y efectos de estado. Encuentros salvajes y entrenadores.</p>
             </div>
             <div class="concept-card" data-anim>
-                <img class="concept-icon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/mystery-egg.png" alt="Egg">
+                <img class="concept-icon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/mystery-egg.png" alt="Egg" width="80" height="80" loading="lazy" decoding="async">
                 <h3 data-i18n="concept_egg_title">Incuba</h3>
                 <p data-i18n="concept_egg_desc">Los Pokemon salvajes que derrotas pueden dejar un huevo. Se abre caminando en la vida real: cuanto mas raro, mas pasos.</p>
             </div>
@@ -1404,7 +1426,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
                             <div class="watch-heart"></div>
                             <div class="watch-heart"></div>
                         </div>
-                        <img class="watch-sprite" id="watch-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/25.gif" alt="Pikachu">
+                        <img class="watch-sprite" id="watch-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/25.gif" alt="Pikachu" width="120" height="120" loading="lazy" decoding="async">
                         <span class="watch-name" id="watch-name">PIKACHU</span>
                         <div class="watch-hp-bar"><div class="watch-hp-fill"></div></div>
                         <span class="watch-level">Lv. 42</span>
@@ -1442,10 +1464,10 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
                     <div class="phone-notch"></div>
                     <div class="phone-screen">
                         <div class="phone-screen-carousel">
-                            <img src="screen-quest-hub.png" alt="Quest Hub">
-                            <img src="screen-td-battle.png" alt="Tower Defense">
-                            <img src="screen-td-prep.png" alt="Preparation">
-                            <img src="screen-quest-complete.png" alt="Quest Complete">
+                            <img src="screen-quest-hub.png" alt="Quest Hub" width="180" height="512" loading="lazy" decoding="async">
+                            <img src="screen-td-battle.png" alt="Tower Defense" width="214" height="512" loading="lazy" decoding="async">
+                            <img src="screen-td-prep.png" alt="Preparation" width="161" height="512" loading="lazy" decoding="async">
+                            <img src="screen-quest-complete.png" alt="Quest Complete" width="226" height="512" loading="lazy" decoding="async">
                         </div>
                     </div>
                 </div>
@@ -1464,7 +1486,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
         <div class="connection-diagram">
             <div class="conn-device" data-anim>
                 <div class="conn-device-icon" style="border-color: var(--red);">
-                    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/6.gif" alt="Charizard">
+                    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/6.gif" alt="Charizard" width="80" height="80" loading="lazy" decoding="async">
                 </div>
                 <div class="conn-device-label">WearOS</div>
                 <div class="conn-device-sub" data-i18n="conn_watch_sub">App principal</div>
@@ -1487,7 +1509,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
 
             <div class="conn-device" data-anim>
                 <div class="conn-device-icon" style="border-color: var(--gold);">
-                    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/150.gif" alt="Mewtwo">
+                    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/150.gif" alt="Mewtwo" width="80" height="80" loading="lazy" decoding="async">
                 </div>
                 <div class="conn-device-label">Android</div>
                 <div class="conn-device-sub" data-i18n="conn_phone_sub">Companion + quests</div>
@@ -1506,42 +1528,42 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
 
         <div class="features-grid">
             <div class="feature-card" data-anim>
-                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/448.gif" alt="Lucario">
+                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/448.gif" alt="Lucario" width="64" height="64" loading="lazy" decoding="async">
                 <div class="feature-card-content">
                     <h3 data-i18n="feat_battle_title">Motor de Batallas</h3>
                     <p data-i18n="feat_battle_desc">Dano fisico/especial, STAB x1.5, 18 tipos, criticos, estados alterados, prioridad de movimientos, Reflect y Light Screen.</p>
                 </div>
             </div>
             <div class="feature-card" data-anim>
-                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/133.gif" alt="Eevee">
+                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/133.gif" alt="Eevee" width="64" height="64" loading="lazy" decoding="async">
                 <div class="feature-card-content">
                     <h3 data-i18n="feat_evo_title">Evoluciones</h3>
                     <p data-i18n="feat_evo_desc">100+ evoluciones por nivel, 37+ por piedra y evoluciones por amistad. Incluye cadenas completas Gen 1-3.</p>
                 </div>
             </div>
             <div class="feature-card" data-anim>
-                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/384.gif" alt="Rayquaza">
+                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/384.gif" alt="Rayquaza" width="64" height="64" loading="lazy" decoding="async">
                 <div class="feature-card-content">
                     <h3 data-i18n="feat_quest_title">Misiones Narrativas</h3>
                     <p data-i18n="feat_quest_desc">8+ arcos narrativos: Deoxys, Eevee, Torre Lavanda, Bestias Legendarias, Celebi, Lugia, Hoenn y los Regi Colossus.</p>
                 </div>
             </div>
             <div class="feature-card" data-anim>
-                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/143.gif" alt="Snorlax">
+                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/143.gif" alt="Snorlax" width="64" height="64" loading="lazy" decoding="async">
                 <div class="feature-card-content">
                     <h3 data-i18n="feat_habitat_title">Habitats Interactivos</h3>
                     <p data-i18n="feat_habitat_desc">11 zonas tematicas con sprites animados PMD. Los Pokemon caminan, duermen, socializan y reaccionan segun su personalidad.</p>
                 </div>
             </div>
             <div class="feature-card" data-anim>
-                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/379.gif" alt="Registeel">
+                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/379.gif" alt="Registeel" width="64" height="64" loading="lazy" decoding="async">
                 <div class="feature-card-content">
                     <h3 data-i18n="feat_td_title">Tower Defense</h3>
                     <p data-i18n="feat_td_desc">Minijuego de defensa de torre con los Regi legendarios. Posiciona Pokemon estrategicamente para defender contra oleadas.</p>
                 </div>
             </div>
             <div class="feature-card" data-anim>
-                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/94.gif" alt="Gengar">
+                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/94.gif" alt="Gengar" width="64" height="64" loading="lazy" decoding="async">
                 <div class="feature-card-content">
                     <h3 data-i18n="feat_rogue_title">Modo Roguelike</h3>
                     <p data-i18n="feat_rogue_desc">Solo en la app movil: encuentros en oleadas con biomas, peligros ambientales, jefes unicos y recompensas aleatorias.</p>
@@ -1549,35 +1571,35 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
             </div>
             <div class="feature-card" data-anim>
                 <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/egg.png" alt="Egg"
-                     onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/lucky-egg.png'">
+                     onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/lucky-egg.png'" width="64" height="64" loading="lazy" decoding="async">
                 <div class="feature-card-content">
                     <h3 data-i18n="feat_egg_title">Eclosion de Huevos</h3>
                     <p data-i18n="feat_egg_desc">Eclosiona huevos caminando en la vida real. Pasos detectados pasivamente. Comun: 500-1k, Legendario: 10k-15k. Shiny x1.5 pasos.</p>
                 </div>
             </div>
             <div class="feature-card" data-anim>
-                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/245.gif" alt="Suicune">
+                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/245.gif" alt="Suicune" width="64" height="64" loading="lazy" decoding="async">
                 <div class="feature-card-content">
                     <h3 data-i18n="feat_encounter_title">Encuentros Salvajes</h3>
                     <p data-i18n="feat_encounter_desc">Spawns por hora del dia y fase lunar. Shiny odds: 1/8192 normal, 1/4096 luna llena. Legendarios desde nivel 40+.</p>
                 </div>
             </div>
             <div class="feature-card" data-anim>
-                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/467.gif" alt="Magmortar">
+                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/467.gif" alt="Magmortar" width="64" height="64" loading="lazy" decoding="async">
                 <div class="feature-card-content">
                     <h3 data-i18n="feat_training_title">Entrenamiento</h3>
                     <p data-i18n="feat_training_desc">Personaliza a tus Pokemon con vitaminas (+10 EV), bayas reductoras (-10 EV) y mints que cambian la naturaleza efectiva.</p>
                 </div>
             </div>
             <div class="feature-card" data-anim>
-                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/59.gif" alt="Arcanine">
+                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/59.gif" alt="Arcanine" width="64" height="64" loading="lazy" decoding="async">
                 <div class="feature-card-content">
                     <h3 data-i18n="feat_passive_title">Habilidades Pasivas</h3>
                     <p data-i18n="feat_passive_desc">Cuerpo Llama acelera eclosiones x2, Recogida encuentra objetos, Sincronizacion copia naturaleza y Intimidacion reduce encuentros.</p>
                 </div>
             </div>
             <div class="feature-card" data-anim>
-                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/382.gif" alt="Kyogre">
+                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/382.gif" alt="Kyogre" width="64" height="64" loading="lazy" decoding="async">
                 <div class="feature-card-content">
                     <h3 data-i18n="feat_weather_title">Clima Dinamico</h3>
                     <p data-i18n="feat_weather_desc">El habitat cambia de clima cada 4 horas. Pokemon de tipos afines ganan +50% XP y aparecen con mas frecuencia.</p>
@@ -1585,7 +1607,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
             </div>
             <div class="feature-card" data-anim>
                 <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/1007.gif" alt="Koraidon"
-                     onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/646.gif'">
+                     onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/646.gif'" width="64" height="64" loading="lazy" decoding="async">
                 <div class="feature-card-content">
                     <h3 data-i18n="feat_tera_title">Terastalización Completa</h3>
                     <p data-i18n="feat_tera_desc">Cada Pokémon tiene un Tipo Tera asignado al capturarlo. Usa el Orbe Tera (3 cargas, recargable caminando 500 pasos) para cambiar el tipo de tu Pokémon en batalla. STAB x2.0 si el tipo Tera coincide con el original, x1.5 si no. Disponible tanto en las batallas salvajes del reloj como en las del movil.</p>
@@ -1593,7 +1615,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
             </div>
             <div class="feature-card" data-anim>
                 <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/68.gif" alt="Machamp"
-                     onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/68.gif'">
+                     onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/68.gif'" width="64" height="64" loading="lazy" decoding="async">
                 <div class="feature-card-content">
                     <h3 data-i18n="feat_gym_title">Liga Pokemon</h3>
                     <p data-i18n="feat_gym_desc">Desafia a los 8 lideres de gimnasio de Kanto y al Campeon. Gana medallas, desbloquea la Elite Four y demuestra que eres el mejor entrenador.</p>
@@ -1601,7 +1623,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
             </div>
             <div class="feature-card" data-anim>
                 <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/448.gif" alt="Lucario"
-                     onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/448.gif'">
+                     onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/448.gif'" width="64" height="64" loading="lazy" decoding="async">
                 <div class="feature-card-content">
                     <h3 data-i18n="feat_evs_title">Sistema de EVs</h3>
                     <p data-i18n="feat_evs_desc">Cada victoria en batalla otorga EVs segun el Pokemon derrotado. Personaliza las estadisticas de tu equipo con entrenamiento estrategico.</p>
@@ -1621,25 +1643,25 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
         <div class="screenshots-grid">
             <div>
                 <div class="screenshot-item" data-anim>
-                    <img src="screen-quest-hub.png" alt="Quest Hub">
+                    <img src="screen-quest-hub.png" alt="Quest Hub" width="180" height="512" loading="lazy" decoding="async">
                 </div>
                 <p class="screenshot-label" data-i18n="ss_quest">Hub de Misiones</p>
             </div>
             <div>
                 <div class="screenshot-item" data-anim>
-                    <img src="screen-td-battle.png" alt="Tower Defense">
+                    <img src="screen-td-battle.png" alt="Tower Defense" width="214" height="512" loading="lazy" decoding="async">
                 </div>
                 <p class="screenshot-label" data-i18n="ss_td">Tower Defense</p>
             </div>
             <div>
                 <div class="screenshot-item" data-anim>
-                    <img src="screen-td-prep.png" alt="Preparation">
+                    <img src="screen-td-prep.png" alt="Preparation" width="161" height="512" loading="lazy" decoding="async">
                 </div>
                 <p class="screenshot-label" data-i18n="ss_prep">Preparacion</p>
             </div>
             <div>
                 <div class="screenshot-item" data-anim>
-                    <img src="screen-quest-complete.png" alt="Quest Complete">
+                    <img src="screen-quest-complete.png" alt="Quest Complete" width="226" height="512" loading="lazy" decoding="async">
                 </div>
                 <p class="screenshot-label" data-i18n="ss_complete">Quest Completada</p>
             </div>
@@ -2109,16 +2131,15 @@ const spriteBase = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/spr
 
 function initHero() {
     const heroSprite = document.getElementById('hero-sprite');
-    heroSprite.src = spriteBase + '94.gif';
-    heroSprite.alt = 'Gengar';
 
     const row = document.getElementById('hero-sprites-row');
     heroPokemons.forEach(p => {
         const img = document.createElement('img');
         img.className = 'hero-mini-sprite';
+        img.loading = 'lazy';
+        img.width = img.height = 50;
         img.src = spriteBase + p.id + '.gif';
         img.alt = p.name;
-        img.loading = 'lazy';
         img.onclick = () => {
             heroSprite.src = spriteBase + p.id + '.gif';
             heroSprite.alt = p.name;
@@ -2139,6 +2160,7 @@ const watchPokemons = [
 
 let watchIndex = 0;
 function rotateWatchSprite() {
+    if (document.hidden) return;
     watchIndex = (watchIndex + 1) % watchPokemons.length;
     const sprite = document.getElementById('watch-sprite');
     const name = document.getElementById('watch-name');
@@ -2150,7 +2172,14 @@ function rotateWatchSprite() {
     }, 300);
 }
 
-setInterval(rotateWatchSprite, 4000);
+// Solo rota (y descarga el siguiente sprite) mientras el reloj se ve
+let watchTimer = null;
+new IntersectionObserver(entries => {
+    clearInterval(watchTimer);
+    if (entries[entries.length - 1].isIntersecting) {
+        watchTimer = setInterval(rotateWatchSprite, 4000);
+    }
+}).observe(document.getElementById('watch-sprite'));
 
 // ========== PARTICLES ==========
 const canvas = document.getElementById('particles-canvas');
@@ -2198,11 +2227,16 @@ class Particle {
     }
 }
 
-for (let i = 0; i < 60; i++) {
-    particles.push(new Particle());
-}
+// En pantallas pequeñas no hay partículas: gastan batería y tapan el texto
+const wideScreen = window.matchMedia('(min-width: 769px)');
+let animating = false;
 
 function animateParticles() {
+    if (!wideScreen.matches || document.hidden) {
+        if (!wideScreen.matches) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        animating = false;
+        return;
+    }
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     particles.forEach(p => {
         p.update();
@@ -2211,7 +2245,16 @@ function animateParticles() {
     requestAnimationFrame(animateParticles);
 }
 
-animateParticles();
+function startParticles() {
+    if (animating || !wideScreen.matches || document.hidden) return;
+    while (particles.length < 60) particles.push(new Particle());
+    animating = true;
+    animateParticles();
+}
+
+wideScreen.addEventListener('change', startParticles);
+document.addEventListener('visibilitychange', startParticles);
+startParticles();
 
 // ========== SCROLL ANIMATIONS ==========
 const observer = new IntersectionObserver((entries) => {
@@ -2235,7 +2278,9 @@ document.querySelectorAll('.concept-card, .feature-card, .screenshot-item, .down
 });
 
 // ========== INIT ==========
-initHero();
+// Las miniaturas pesan casi 1 MB: se piden cuando ya ha cargado lo principal
+if (document.readyState === 'complete') initHero();
+else window.addEventListener('load', initHero);
 </script>
 
 </body>
