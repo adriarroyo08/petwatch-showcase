@@ -1052,53 +1052,71 @@
             justify-content: center;
         }
 
-        .download-instructions {
-            margin-top: 40px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
+        .download-card .download-tag {
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 6px;
         }
-
-        .download-instructions h4 {
-            font-size: 16px;
-            margin-bottom: 15px;
+        .download-pending, .download-warn {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 14px 18px;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 12px;
+            background: rgba(255, 215, 0, 0.08);
+            font-size: 14px;
         }
-
-        .download-steps {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+        .download-warn { margin-top: 25px; }
+        .apk-info {
+            margin-top: 20px;
+            font-size: 13px;
             text-align: left;
         }
-
-        .download-step {
+        .apk-info div {
             display: flex;
+            justify-content: space-between;
             gap: 12px;
-            align-items: flex-start;
-            padding: 12px 16px;
-            background: var(--bg-card);
-            border-radius: 12px;
-            border: 1px solid var(--glass-border);
+            padding: 5px 0;
+            border-top: 1px solid var(--glass-border);
         }
+        .apk-info dt { color: var(--gray-light); }
+        .apk-info dd { overflow-wrap: anywhere; }
+        .apk-info .apk-sha { display: block; }
+        .apk-sha dd { font-family: monospace; font-size: 12px; }
 
-        .step-num {
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            background: var(--red);
-            color: var(--white);
-            font-size: 13px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
+        .download-instructions {
+            margin: 50px auto 0;
+            max-width: 700px;
+            text-align: left;
         }
-
-        .download-step p {
+        .download-instructions h3 { font-size: 20px; margin-bottom: 8px; }
+        .download-instructions p, .download-instructions li {
             color: var(--gray-light);
+            font-size: 15px;
+        }
+        .download-instructions a { color: var(--gold); }
+        .install {
+            margin: 14px 0;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 0 18px;
+        }
+        .install summary {
+            padding: 14px 0;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .install ol { padding: 0 0 16px 22px; }
+        .install li { margin-bottom: 8px; }
+        .install p { padding-bottom: 10px; }
+        .install pre {
+            margin: 8px 0 14px;
+            padding: 12px;
+            overflow-x: auto;
+            background: #000;
+            border-radius: 8px;
             font-size: 13px;
-            line-height: 1.6;
         }
 
         /* ========== FOOTER ========== */
@@ -1210,13 +1228,13 @@
 <nav class="nav">
     <div class="nav-logo">PokemonPet</div>
     <ul class="nav-links">
+        <li><a href="#download" data-i18n="nav_download">Descarga</a></li>
         <li><a href="#concept" data-i18n="nav_concept">Concepto</a></li>
         <li><a href="#wearos" data-i18n="nav_wearos">WearOS</a></li>
         <li><a href="#mobile" data-i18n="nav_mobile">Mobile</a></li>
         <li><a href="#connection" data-i18n="nav_connection">Conexion</a></li>
         <li><a href="#features" data-i18n="nav_features">Features</a></li>
         <li><a href="#legal" data-i18n="nav_legal">Legal</a></li>
-        <li><a href="#download" data-i18n="nav_download">Descarga</a></li>
     </ul>
 </nav>
 
@@ -1227,11 +1245,98 @@
         <p class="hero-tagline" data-i18n="hero_tagline">Tu mascota virtual Pokemon en tu muneca</p>
         <div class="hero-badge" data-i18n="hero_badge">FAN PROJECT &bull; SIN ANIMO DE LUCRO</div>
         <div class="hero-buttons">
-            <a href="downloads/PokemonPet-Mobile-latest.apk" class="btn btn-primary" data-i18n="hero_btn_download">Descargar APK</a>
+            <a href="#download" class="btn btn-primary" data-i18n="hero_btn_download">Descargar gratis</a>
             <a href="#concept" class="btn btn-secondary" data-i18n="hero_btn_explore">Explorar</a>
         </div>
         <img class="hero-sprite" id="hero-sprite" src="" alt="Pokemon Sprite">
         <div class="hero-sprites-row" id="hero-sprites-row"></div>
+    </div>
+</section>
+
+<!-- ==================== DOWNLOAD ==================== -->
+<section class="download" id="download">
+    <div class="container">
+        <div class="gradient-line"></div>
+        <h2 class="section-title" data-i18n="dl_title">Descarga</h2>
+        <p class="section-subtitle" data-i18n="dl_subtitle">Gratis, sin anuncios y sin ánimo de lucro. El juego está en el reloj; la app del móvil lo amplía.</p>
+
+        <!-- Se muestra mientras no exista downloads/release.json (lo escribe update-apks.sh) -->
+        <p id="download-pending" hidden class="download-pending" data-i18n="dl_pending"><strong>Versión instalable en preparación.</strong> Todavía no hemos publicado aquí una versión comprobada. El archivo actual puede no instalarse: vuelve a mirar pronto.</p>
+
+        <div class="download-cards">
+            <div class="download-card" data-anim>
+                <div class="download-device-icon" aria-hidden="true">&#8986;</div>
+                <p class="download-tag" data-i18n="dl_watch_tag">1. Para el reloj</p>
+                <h3 data-i18n="dl_watch_title">El juego</h3>
+                <p data-i18n="dl_watch_desc">Es lo que necesitas para jugar. Funciona sin el móvil. Requiere un reloj con Wear OS 4 o posterior.</p>
+                <a href="downloads/PokemonPet-WearOS-latest.apk" class="btn btn-primary" data-apk="wearos" data-i18n="dl_watch_btn">Descargar para el reloj</a>
+                <dl class="apk-info" data-apk-info="wearos" hidden>
+                    <div><dt data-i18n="dl_version">Versión</dt><dd data-f="version"></dd></div>
+                    <div><dt data-i18n="dl_date">Fecha</dt><dd data-f="date"></dd></div>
+                    <div><dt data-i18n="dl_size">Tamaño</dt><dd data-f="size"></dd></div>
+                    <div class="apk-sha"><dt>SHA-256</dt><dd data-f="sha256"></dd></div>
+                </dl>
+            </div>
+            <div class="download-card" data-anim>
+                <div class="download-device-icon" aria-hidden="true">&#128241;</div>
+                <p class="download-tag" data-i18n="dl_phone_tag">2. Para el móvil</p>
+                <h3 data-i18n="dl_phone_title">App complementaria</h3>
+                <p data-i18n="dl_phone_desc">Opcional. Añade misiones, hábitats y copia en la nube. Requiere Android 8 o posterior y el juego en el reloj.</p>
+                <a href="downloads/PokemonPet-Mobile-latest.apk" class="btn btn-secondary" data-apk="mobile" data-i18n="dl_phone_btn">Descargar para el móvil</a>
+                <dl class="apk-info" data-apk-info="mobile" hidden>
+                    <div><dt data-i18n="dl_version">Versión</dt><dd data-f="version"></dd></div>
+                    <div><dt data-i18n="dl_date">Fecha</dt><dd data-f="date"></dd></div>
+                    <div><dt data-i18n="dl_size">Tamaño</dt><dd data-f="size"></dd></div>
+                    <div class="apk-sha"><dt>SHA-256</dt><dd data-f="sha256"></dd></div>
+                </dl>
+            </div>
+        </div>
+        <p class="download-warn" data-i18n="dl_warn">No instales en el móvil el archivo del reloj: las dos apps comparten identificador y una sustituiría a la otra.</p>
+
+        <div class="download-instructions">
+            <h3 data-i18n="dl_install_title">Cómo se instala</h3>
+            <p data-i18n="dl_install_intro">Son archivos APK de fuera de Google Play, así que Android te pedirá permiso para instalarlos.</p>
+            <details class="install" open>
+                <summary><span data-i18n="dl_how_watch_phone">En el reloj, desde el móvil</span></summary>
+                <ol>
+                    <li><span data-i18n="dl_w1">Activa las opciones de desarrollador del reloj: en <strong>Ajustes &gt; Sistema &gt; Información</strong>, pulsa siete veces el número de compilación.</span></li>
+                    <li><span data-i18n="dl_w2">En <strong>Opciones para desarrolladores</strong>, activa la <strong>depuración ADB</strong> y la <strong>depuración inalámbrica</strong>. El reloj y el móvil tienen que estar en la misma wifi.</span></li>
+                    <li><span data-i18n="dl_w3">Usa en el móvil una app que instale APK en relojes, como <a href="https://play.google.com/store/apps/details?id=org.freepoc.wearinstaller2" target="_blank" rel="noopener">Wear Installer 2</a>. Es de terceros y no tiene relación con este proyecto.</span></li>
+                    <li><span data-i18n="dl_w4">Elige en ella el archivo «para el reloj» y sigue sus pasos.</span></li>
+                </ol>
+            </details>
+            <details class="install">
+                <summary><span data-i18n="dl_how_watch_adb">En el reloj, desde un ordenador con adb</span></summary>
+                <ol>
+                    <li><span data-i18n="dl_a1">Instala <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Platform Tools</a> de Android y activa en el reloj las opciones de desarrollador, como en los dos primeros pasos de la instalación desde el móvil.</span></li>
+                    <li><span data-i18n="dl_a2">En <strong>Depuración inalámbrica</strong>, pulsa <strong>Vincular dispositivo nuevo</strong>. El reloj mostrará una dirección con su puerto y un código.</span></li>
+                    <li><span data-i18n="dl_a3">Ejecuta estas órdenes. El puerto de <code>connect</code> es el de la pantalla de depuración inalámbrica, distinto del de vincular.</span><pre><code>adb pair IP:PUERTO
+adb connect IP:PUERTO
+adb install -r PokemonPet-WearOS-latest.apk</code></pre></li>
+                    <li><span data-i18n="dl_a4">Al terminar, desactiva la depuración en el reloj.</span></li>
+                </ol>
+            </details>
+            <details class="install">
+                <summary><span data-i18n="dl_how_phone">En el móvil</span></summary>
+                <ol>
+                    <li><span data-i18n="dl_p1">Descarga desde el móvil el archivo «para el móvil» y ábrelo.</span></li>
+                    <li><span data-i18n="dl_p2">Android avisará de que el navegador no puede instalar apps. Pulsa <strong>Ajustes</strong>, activa <strong>Permitir de esta fuente</strong> y vuelve atrás.</span></li>
+                    <li><span data-i18n="dl_p3">Pulsa <strong>Instalar</strong>. Play Protect puede mostrar un aviso porque la app no viene de Google Play.</span></li>
+                    <li><span data-i18n="dl_p4">Cuando termines, puedes volver a quitar ese permiso al navegador.</span></li>
+                </ol>
+            </details>
+            <details class="install">
+                <summary><span data-i18n="dl_sha_title">Comprobar el archivo (SHA-256)</span></summary>
+                <p data-i18n="dl_sha_desc">Si el resultado de esta orden coincide con el código de tu descarga, el archivo ha llegado intacto.</p>
+                <pre><code># Windows
+certutil -hashfile PokemonPet-WearOS-latest.apk SHA256
+# macOS
+shasum -a 256 PokemonPet-WearOS-latest.apk
+# Linux
+sha256sum PokemonPet-WearOS-latest.apk</code></pre>
+            </details>
+            <p data-i18n="dl_menus">Los nombres de los menús cambian un poco según la marca.</p>
+        </div>
     </div>
 </section>
 
@@ -1580,52 +1685,6 @@
     </div>
 </section>
 
-<!-- ==================== DOWNLOAD ==================== -->
-<section class="download" id="download">
-    <div class="container">
-        <div class="gradient-line"></div>
-        <h2 class="section-title" data-i18n="dl_title">Descarga</h2>
-        <p class="section-subtitle" data-i18n="dl_subtitle">Descarga las APKs directamente. Aplicacion gratuita, sin animo de lucro.</p>
-
-        <div class="download-cards">
-            <div class="download-card" data-anim>
-                <div class="download-device-icon">&#9201;</div>
-                <h3>WearOS App</h3>
-                <p data-i18n="dl_watch_desc">App principal para smartwatch WearOS 3.0+. Requiere Android 12 o superior.</p>
-                <a href="downloads/PokemonPet-WearOS-latest.apk" class="btn btn-primary" data-i18n="dl_watch_btn">Descargar WearOS APK</a>
-            </div>
-            <div class="download-card" data-anim>
-                <div class="download-device-icon">&#128241;</div>
-                <h3>Android Companion</h3>
-                <p data-i18n="dl_phone_desc">App companion para movil Android 8.0+. Quests, habitats, backup en nube.</p>
-                <a href="downloads/PokemonPet-Mobile-latest.apk" class="btn btn-primary" data-i18n="dl_phone_btn">Descargar Android APK</a>
-            </div>
-        </div>
-
-        <div class="download-instructions">
-            <h4 data-i18n="dl_install_title">Como instalar</h4>
-            <div class="download-steps">
-                <div class="download-step">
-                    <span class="step-num">1</span>
-                    <p data-i18n="dl_step1">Descarga el archivo APK en tu dispositivo.</p>
-                </div>
-                <div class="download-step">
-                    <span class="step-num">2</span>
-                    <p data-i18n="dl_step2">En Ajustes > Seguridad, activa "Origenes desconocidos" o "Instalar apps desconocidas".</p>
-                </div>
-                <div class="download-step">
-                    <span class="step-num">3</span>
-                    <p data-i18n="dl_step3">Abre el archivo APK descargado y sigue las instrucciones de instalacion.</p>
-                </div>
-                <div class="download-step">
-                    <span class="step-num">4</span>
-                    <p data-i18n="dl_step4">Para la app WearOS, transfiere la APK a tu smartwatch desde la app Wear OS de tu movil.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
 <!-- ==================== FOOTER ==================== -->
 <footer class="footer">
     <div class="container">
@@ -1669,7 +1728,7 @@ const i18n = {
 
         hero_badge: "FAN PROJECT &bull; SIN ANIMO DE LUCRO",
         hero_tagline: "Tu mascota virtual Pokemon en tu muneca",
-        hero_btn_download: "Descargar APK",
+        hero_btn_download: "Descargar gratis",
         hero_btn_explore: "Explorar",
 
         concept_title: "Que es PokemonPet?",
@@ -1775,21 +1834,45 @@ const i18n = {
         legal_banner: '<strong>Pokemon&reg;</strong> es una marca registrada de The Pokemon Company. Todos los nombres de Pokemon, personajes y elementos graficos relacionados son propiedad de sus respectivos titulares. Este proyecto es una obra derivada de fan, sin fines comerciales, creada con el maximo respeto hacia la propiedad intelectual original.',
 
         dl_title: "Descarga",
-        dl_subtitle: "Descarga las APKs directamente. Aplicacion gratuita, sin animo de lucro.",
-        dl_watch_desc: "App principal para smartwatch WearOS 3.0+. Requiere Android 12 o superior.",
-        dl_phone_desc: "App companion para movil Android 8.0+. Quests, habitats, copia de seguridad en la nube.",
-        dl_watch_btn: "Descargar WearOS APK",
-        dl_phone_btn: "Descargar Android APK",
-        dl_install_title: "Como instalar",
-        dl_step1: "Descarga el archivo APK en tu dispositivo.",
-        dl_step2: 'En Ajustes > Seguridad, activa "Origenes desconocidos" o "Instalar apps desconocidas".',
-        dl_step3: "Abre el archivo APK descargado y sigue las instrucciones de instalacion.",
-        dl_step4: "Para la app WearOS, transfiere la APK a tu smartwatch desde la app Wear OS de tu movil.",
+        dl_subtitle: "Gratis, sin anuncios y sin ánimo de lucro. El juego está en el reloj; la app del móvil lo amplía.",
+        dl_watch_desc: "Es lo que necesitas para jugar. Funciona sin el móvil. Requiere un reloj con Wear OS 4 o posterior.",
+        dl_phone_desc: "Opcional. Añade misiones, hábitats y copia en la nube. Requiere Android 8 o posterior y el juego en el reloj.",
+        dl_watch_btn: "Descargar para el reloj",
+        dl_phone_btn: "Descargar para el móvil",
+        dl_install_title: "Cómo se instala",
 
         footer_desc: "Proyecto fan-made de mascota virtual Pokemon para WearOS y Android. Creado con amor por la comunidad Pokemon.",
         footer_nav: "Navegacion",
         footer_resources: "Recursos",
         footer_legal: 'Pokemon&reg; es una marca registrada de The Pokemon Company, Nintendo, Game Freak y Creatures Inc. Este es un proyecto de fan sin animo de lucro, no afiliado ni respaldado por los titulares de derechos. Todos los derechos de Pokemon pertenecen a sus respectivos propietarios.',
+        dl_pending: "<strong>Versión instalable en preparación.</strong> Todavía no hemos publicado aquí una versión comprobada. El archivo actual puede no instalarse: vuelve a mirar pronto.",
+        dl_watch_tag: "1. Para el reloj",
+        dl_watch_title: "El juego",
+        dl_phone_tag: "2. Para el móvil",
+        dl_phone_title: "App complementaria",
+        dl_version: "Versión",
+        dl_date: "Fecha",
+        dl_size: "Tamaño",
+        dl_warn: "No instales en el móvil el archivo del reloj: las dos apps comparten identificador y una sustituiría a la otra.",
+        dl_install_intro: "Son archivos APK de fuera de Google Play, así que Android te pedirá permiso para instalarlos.",
+        dl_how_phone: "En el móvil",
+        dl_p1: "Descarga desde el móvil el archivo «para el móvil» y ábrelo.",
+        dl_p2: "Android avisará de que el navegador no puede instalar apps. Pulsa <strong>Ajustes</strong>, activa <strong>Permitir de esta fuente</strong> y vuelve atrás.",
+        dl_p3: "Pulsa <strong>Instalar</strong>. Play Protect puede mostrar un aviso porque la app no viene de Google Play.",
+        dl_p4: "Cuando termines, puedes volver a quitar ese permiso al navegador.",
+        dl_how_watch_phone: "En el reloj, desde el móvil",
+        dl_w1: "Activa las opciones de desarrollador del reloj: en <strong>Ajustes &gt; Sistema &gt; Información</strong>, pulsa siete veces el número de compilación.",
+        dl_w2: "En <strong>Opciones para desarrolladores</strong>, activa la <strong>depuración ADB</strong> y la <strong>depuración inalámbrica</strong>. El reloj y el móvil tienen que estar en la misma wifi.",
+        dl_w3: 'Usa en el móvil una app que instale APK en relojes, como <a href="https://play.google.com/store/apps/details?id=org.freepoc.wearinstaller2" target="_blank" rel="noopener">Wear Installer 2</a>. Es de terceros y no tiene relación con este proyecto.',
+        dl_w4: "Elige en ella el archivo «para el reloj» y sigue sus pasos.",
+        dl_how_watch_adb: "En el reloj, desde un ordenador con adb",
+        dl_a1: 'Instala <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Platform Tools</a> de Android y activa en el reloj las opciones de desarrollador, como en los dos primeros pasos de la instalación desde el móvil.',
+        dl_a2: "En <strong>Depuración inalámbrica</strong>, pulsa <strong>Vincular dispositivo nuevo</strong>. El reloj mostrará una dirección con su puerto y un código.",
+        dl_a3: "Ejecuta estas órdenes. El puerto de <code>connect</code> es el de la pantalla de depuración inalámbrica, distinto del de vincular.",
+        dl_a4: "Al terminar, desactiva la depuración en el reloj.",
+        dl_menus: "Los nombres de los menús cambian un poco según la marca.",
+        dl_sha_title: "Comprobar el archivo (SHA-256)",
+        dl_sha_desc: "Si el resultado de esta orden coincide con el código de tu descarga, el archivo ha llegado intacto.",
     },
     en: {
         nav_concept: "Concept",
@@ -1802,7 +1885,7 @@ const i18n = {
 
         hero_badge: "FAN PROJECT &bull; NON-PROFIT",
         hero_tagline: "Your virtual Pokemon pet on your wrist",
-        hero_btn_download: "Download APK",
+        hero_btn_download: "Download for free",
         hero_btn_explore: "Explore",
 
         concept_title: "What is PokemonPet?",
@@ -1908,21 +1991,45 @@ const i18n = {
         legal_banner: '<strong>Pokemon&reg;</strong> is a registered trademark of The Pokemon Company. All Pokemon names, characters and related graphic elements are the property of their respective owners. This project is a fan-made derivative work, non-commercial, created with the utmost respect for the original intellectual property.',
 
         dl_title: "Download",
-        dl_subtitle: "Download the APKs directly. Free app, non-profit.",
-        dl_watch_desc: "Main app for WearOS 3.0+ smartwatches. Requires Android 12 or higher.",
-        dl_phone_desc: "Companion app for Android 8.0+ phones. Quests, habitats, cloud backup.",
-        dl_watch_btn: "Download WearOS APK",
-        dl_phone_btn: "Download Android APK",
+        dl_subtitle: "Free, ad-free and non-profit. The game lives on the watch; the phone app adds to it.",
+        dl_watch_desc: "This is what you need to play. It works without the phone. Requires a watch with Wear OS 4 or later.",
+        dl_phone_desc: "Optional. Adds quests, habitats and cloud backup. Requires Android 8 or later and the game on your watch.",
+        dl_watch_btn: "Download for the watch",
+        dl_phone_btn: "Download for the phone",
         dl_install_title: "How to install",
-        dl_step1: "Download the APK file on your device.",
-        dl_step2: 'In Settings > Security, enable "Unknown sources" or "Install unknown apps".',
-        dl_step3: "Open the downloaded APK file and follow the installation instructions.",
-        dl_step4: "For the WearOS app, transfer the APK to your smartwatch from the Wear OS app on your phone.",
 
         footer_desc: "Fan-made virtual Pokemon pet project for WearOS and Android. Made with love for the Pokemon community.",
         footer_nav: "Navigation",
         footer_resources: "Resources",
         footer_legal: 'Pokemon&reg; is a registered trademark of The Pokemon Company, Nintendo, Game Freak and Creatures Inc. This is a non-profit fan project, not affiliated with or endorsed by the rights holders. All Pokemon rights belong to their respective owners.',
+        dl_pending: "<strong>Installable version on its way.</strong> We have not published a verified version here yet. The current file may not install, so please check back soon.",
+        dl_watch_tag: "1. For the watch",
+        dl_watch_title: "The game",
+        dl_phone_tag: "2. For the phone",
+        dl_phone_title: "Companion app",
+        dl_version: "Version",
+        dl_date: "Date",
+        dl_size: "Size",
+        dl_warn: "Do not install the watch file on your phone: both apps share the same identifier, so one would replace the other.",
+        dl_install_intro: "These are APK files from outside Google Play, so Android will ask for your permission to install them.",
+        dl_how_phone: "On the phone",
+        dl_p1: "On your phone, download the “for the phone” file and open it.",
+        dl_p2: "Android will say your browser cannot install apps. Tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong> and go back.",
+        dl_p3: "Tap <strong>Install</strong>. Play Protect may show a warning because the app does not come from Google Play.",
+        dl_p4: "When you are done, you can remove that permission from the browser.",
+        dl_how_watch_phone: "On the watch, from your phone",
+        dl_w1: "Turn on developer options on the watch: in <strong>Settings &gt; System &gt; About</strong>, tap the build number seven times.",
+        dl_w2: "In <strong>Developer options</strong>, turn on <strong>ADB debugging</strong> and <strong>Wireless debugging</strong>. The watch and the phone must be on the same Wi-Fi network.",
+        dl_w3: 'On the phone, use an app that installs APK files on watches, such as <a href="https://play.google.com/store/apps/details?id=org.freepoc.wearinstaller2" target="_blank" rel="noopener">Wear Installer 2</a>. It is a third-party app, unrelated to this project.',
+        dl_w4: "Choose the “for the watch” file in it and follow its steps.",
+        dl_how_watch_adb: "On the watch, from a computer with adb",
+        dl_a1: 'Install Android <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Platform Tools</a> and turn on developer options on the watch, as in the first two steps for installing from the phone.',
+        dl_a2: "In <strong>Wireless debugging</strong>, tap <strong>Pair new device</strong>. The watch will show an address with its port and a code.",
+        dl_a3: "Run these commands. The port for <code>connect</code> is the one on the wireless debugging screen, not the pairing one.",
+        dl_a4: "When you are done, turn debugging off on the watch.",
+        dl_menus: "Menu names vary slightly between brands.",
+        dl_sha_title: "Check the file (SHA-256)",
+        dl_sha_desc: "If the output of this command matches the code for your download, the file arrived intact.",
     }
 };
 
@@ -1942,7 +2049,38 @@ function setLang(lang) {
             el.innerHTML = i18n[lang][key];
         }
     });
+    renderRelease();
 }
+
+// ========== DATOS DE LA DESCARGA ==========
+// downloads/release.json lo escribe update-apks.sh tras comprobar los APK.
+// Sin él no se enseña ningún valor y aparece el aviso #download-pending.
+let release = null;
+
+function renderRelease() {
+    if (!release) return;
+    ['mobile', 'wearos'].forEach(dev => {
+        const apk = release[dev];
+        const box = document.querySelector('[data-apk-info="' + dev + '"]');
+        const values = {
+            version: release.version.replace(/^v-auto-/, ''),
+            date: new Date(release.date).toLocaleDateString(currentLang, { dateStyle: 'long' }),
+            size: (apk.size / 1e6).toLocaleString(currentLang, { maximumFractionDigits: 1 }) + ' MB',
+            sha256: apk.sha256
+        };
+        Object.keys(values).forEach(f => {
+            box.querySelector('[data-f="' + f + '"]').textContent = values[f];
+        });
+        box.hidden = false;
+        // Nombre con versión: evita que la caché sirva el "latest" anterior
+        document.querySelector('[data-apk="' + dev + '"]').href = 'downloads/' + encodeURIComponent(apk.file);
+    });
+}
+
+fetch('downloads/release.json', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+    .then(data => { release = data; renderRelease(); })
+    .catch(() => { release = null; document.getElementById('download-pending').hidden = false; });
 
 // ========== HERO SPRITES ==========
 const heroPokemons = [
