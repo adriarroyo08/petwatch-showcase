@@ -48,14 +48,15 @@
             --gold-dim: #C4A600;
             --white: #FFFFFF;
             --gray-light: #B0B0B0;
-            --gray-mid: #666;
+            --gray-mid: #949494;
+            --red-text: #FF7070;
             --glass-border: rgba(255, 255, 255, 0.1);
             --glass-blur: 20px;
             --glow-red: 0 0 30px rgba(238, 21, 21, 0.3);
             --glow-gold: 0 0 30px rgba(255, 215, 0, 0.3);
         }
 
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
         body {
             font-family: 'Inter', sans-serif;
@@ -76,17 +77,42 @@
 
         /* ========== LANGUAGE SELECTOR ========== */
         .lang-selector {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1000;
             display: flex;
             gap: 4px;
             background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(10px);
             border: 1px solid var(--glass-border);
             border-radius: 25px;
             padding: 4px;
+        }
+
+        .menu-btn {
+            display: none;
+            min-height: 40px;
+            padding: 6px 14px;
+            border: 1px solid var(--gray-mid);
+            border-radius: 20px;
+            background: transparent;
+            color: var(--white);
+            font: 600 14px 'Inter', sans-serif;
+            cursor: pointer;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: -100px;
+            left: 10px;
+            z-index: 1100;
+            padding: 12px 18px;
+            border-radius: 0 0 10px 10px;
+            background: var(--gold);
+            color: #000;
+            font-weight: 700;
+        }
+        .skip-link:focus { top: 0; }
+
+        :focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
         }
 
         .lang-btn {
@@ -103,7 +129,7 @@
         }
 
         .lang-btn.active {
-            background: var(--red);
+            background: var(--red-dark);
             color: var(--white);
         }
 
@@ -138,7 +164,6 @@
             gap: 25px;
             list-style: none;
             margin-left: auto;
-            margin-right: 90px;
         }
 
         .nav-links a {
@@ -292,7 +317,7 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            background: linear-gradient(135deg, #D81313, var(--red-dark));
             color: var(--white);
             box-shadow: var(--glow-red);
         }
@@ -324,6 +349,15 @@
             animation: fadeInUp 0.8s ease-out 0.8s both;
         }
 
+        .hero-mini {
+            width: 50px;
+            height: 50px;
+            padding: 0;
+            border: 0;
+            border-radius: 8px;
+            background: none;
+            cursor: pointer;
+        }
         .hero-mini-sprite {
             width: 50px;
             height: 50px;
@@ -334,7 +368,7 @@
             filter: grayscale(0.5);
         }
 
-        .hero-mini-sprite:hover {
+        .hero-mini:hover .hero-mini-sprite, .hero-mini:focus-visible .hero-mini-sprite {
             opacity: 1;
             filter: grayscale(0);
             transform: scale(1.3);
@@ -656,7 +690,7 @@
 
         .tag-watch {
             background: rgba(238, 21, 21, 0.15);
-            color: var(--red);
+            color: var(--red-text);
             border: 1px solid rgba(238, 21, 21, 0.3);
         }
 
@@ -787,7 +821,7 @@
         .conn-arrow.sync {
             background: rgba(238, 21, 21, 0.1);
             border: 1px solid rgba(238, 21, 21, 0.2);
-            color: var(--red);
+            color: var(--red-text);
         }
 
         .conn-arrow.cmd {
@@ -1167,7 +1201,7 @@
             line-height: 1.7;
         }
 
-        .footer-links h4 {
+        .footer-links h2 {
             font-size: 14px;
             font-weight: 700;
             margin-bottom: 15px;
@@ -1206,8 +1240,32 @@
         }
 
         /* ========== RESPONSIVE ========== */
-        @media (max-width: 768px) {
+        @media (max-width: 1080px) {
+            .nav { padding: 10px 20px; gap: 10px; }
+            .lang-selector { margin-left: auto; }
+            .js .menu-btn { display: block; }
             .nav-links { display: none; }
+            .nav-links.open {
+                display: block;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                margin: 0;
+                padding: 8px 20px 16px;
+                background: #0a0a0a;
+                border-bottom: 1px solid var(--glass-border);
+                max-height: calc(100vh - 100%);
+                overflow-y: auto;
+            }
+            .nav-links.open a { display: block; padding: 12px 0; font-size: 16px; }
+        }
+        @media (max-width: 400px) {
+            .nav { padding: 10px 12px; }
+            .nav-logo { font-size: 16px; }
+            .lang-btn { padding: 6px 10px; }
+        }
+        @media (max-width: 768px) {
             .device-layout, .device-layout.reverse {
                 grid-template-columns: 1fr;
                 direction: ltr;
@@ -1227,6 +1285,15 @@
             .phone-mockup { width: 240px; height: 480px; }
         }
 
+        /* ========== MOVIMIENTO REDUCIDO ========== */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
         /* ========== MISC ========== */
         .gradient-line {
             width: 60px;
@@ -1236,22 +1303,22 @@
             margin: 0 auto 30px;
         }
     </style>
+    <noscript><style>
+        [data-anim] { opacity: 1 !important; transform: none !important; }
+        #download-pending { display: block !important; }
+    </style></noscript>
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<a class="skip-link" href="#contenido" data-i18n="skip">Saltar al contenido</a>
 
 <!-- Particles -->
-<canvas id="particles-canvas"></canvas>
-
-<!-- Language Selector -->
-<div class="lang-selector">
-    <button class="lang-btn active" onclick="setLang('es')">ES</button>
-    <button class="lang-btn" onclick="setLang('en')">EN</button>
-</div>
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
 
 <!-- Navigation -->
-<nav class="nav">
+<nav class="nav" aria-label="Principal" data-i18n-aria="nav_label">
     <div class="nav-logo">PokemonPet</div>
-    <ul class="nav-links">
+    <ul class="nav-links" id="nav-links">
         <li><a href="#download" data-i18n="nav_download">Descarga</a></li>
         <li><a href="#concept" data-i18n="nav_concept">Concepto</a></li>
         <li><a href="#wearos" data-i18n="nav_wearos">WearOS</a></li>
@@ -1260,8 +1327,14 @@
         <li><a href="#features" data-i18n="nav_features">Features</a></li>
         <li><a href="#legal" data-i18n="nav_legal">Legal</a></li>
     </ul>
+    <div class="lang-selector" role="group" aria-label="Idioma / Language">
+        <button type="button" class="lang-btn active" lang="es" title="Español" aria-pressed="true" onclick="setLang('es')">ES</button>
+        <button type="button" class="lang-btn" lang="en" title="English" aria-pressed="false" onclick="setLang('en')">EN</button>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" data-i18n="nav_menu">Menú</button>
 </nav>
 
+<main id="contenido">
 <!-- ==================== HERO ==================== -->
 <section class="hero" id="hero">
     <div class="hero-content">
@@ -1336,7 +1409,7 @@
                 <ol>
                     <li><span data-i18n="dl_a1">Instala <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Platform Tools</a> de Android y activa en el reloj las opciones de desarrollador, como en los dos primeros pasos de la instalación desde el móvil.</span></li>
                     <li><span data-i18n="dl_a2">En <strong>Depuración inalámbrica</strong>, pulsa <strong>Vincular dispositivo nuevo</strong>. El reloj mostrará una dirección con su puerto y un código.</span></li>
-                    <li><span data-i18n="dl_a3">Ejecuta estas órdenes. El puerto de <code>connect</code> es el de la pantalla de depuración inalámbrica, distinto del de vincular.</span><pre><code>adb pair IP:PUERTO
+                    <li><span data-i18n="dl_a3">Ejecuta estas órdenes. El puerto de <code>connect</code> es el de la pantalla de depuración inalámbrica, distinto del de vincular.</span><pre tabindex="0"><code>adb pair IP:PUERTO
 adb connect IP:PUERTO
 adb install -r PokemonPet-WearOS-latest.apk</code></pre></li>
                     <li><span data-i18n="dl_a4">Al terminar, desactiva la depuración en el reloj.</span></li>
@@ -1354,7 +1427,7 @@ adb install -r PokemonPet-WearOS-latest.apk</code></pre></li>
             <details class="install">
                 <summary><span data-i18n="dl_sha_title">Comprobar el archivo (SHA-256)</span></summary>
                 <p data-i18n="dl_sha_desc">Si el resultado de esta orden coincide con el código de tu descarga, el archivo ha llegado intacto.</p>
-                <pre><code># Windows
+                <pre tabindex="0"><code># Windows
 certutil -hashfile PokemonPet-WearOS-latest.apk SHA256
 # macOS
 shasum -a 256 PokemonPet-WearOS-latest.apk
@@ -1374,22 +1447,22 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
         <p class="section-subtitle" data-i18n="concept_subtitle">Una experiencia Tamagotchi con el universo Pokemon. Cuida, entrena y lucha desde tu smartwatch.</p>
         <div class="concept-grid">
             <div class="concept-card" data-anim>
-                <img class="concept-icon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/oran-berry.png" alt="Feed" width="80" height="80" loading="lazy" decoding="async">
+                <img class="concept-icon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/oran-berry.png" alt="" width="80" height="80" loading="lazy" decoding="async">
                 <h3 data-i18n="concept_feed_title">Alimenta</h3>
                 <p data-i18n="concept_feed_desc">Cuida el hambre y la salud de tus Pokemon con bayas y objetos. El sistema de hambre afecta la regeneracion de vida.</p>
             </div>
             <div class="concept-card" data-anim>
-                <img class="concept-icon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png" alt="Train" width="80" height="80" loading="lazy" decoding="async">
+                <img class="concept-icon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/rare-candy.png" alt="" width="80" height="80" loading="lazy" decoding="async">
                 <h3 data-i18n="concept_train_title">Entrena</h3>
                 <p data-i18n="concept_train_desc">Gana experiencia caminando en la vida real. Cada 10 pasos = 1 XP. Sube de nivel y evoluciona a tus Pokemon.</p>
             </div>
             <div class="concept-card" data-anim>
-                <img class="concept-icon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="Battle" width="80" height="80" loading="lazy" decoding="async">
+                <img class="concept-icon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="" width="80" height="80" loading="lazy" decoding="async">
                 <h3 data-i18n="concept_battle_title">Lucha</h3>
                 <p data-i18n="concept_battle_desc">Batallas por turnos con sistema completo de tipos, STAB, criticos y efectos de estado. Encuentros salvajes y entrenadores.</p>
             </div>
             <div class="concept-card" data-anim>
-                <img class="concept-icon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/mystery-egg.png" alt="Egg" width="80" height="80" loading="lazy" decoding="async">
+                <img class="concept-icon" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/mystery-egg.png" alt="" width="80" height="80" loading="lazy" decoding="async">
                 <h3 data-i18n="concept_egg_title">Incuba</h3>
                 <p data-i18n="concept_egg_desc">Los Pokemon salvajes que derrotas pueden dejar un huevo. Se abre caminando en la vida real: cuanto mas raro, mas pasos.</p>
             </div>
@@ -1420,7 +1493,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
             </div>
             <div>
                 <div class="watch-mockup" data-anim>
-                    <div class="watch-screen">
+                    <div class="watch-screen" aria-hidden="true">
                         <div class="watch-ui-overlay">
                             <div class="watch-heart"></div>
                             <div class="watch-heart"></div>
@@ -1464,10 +1537,10 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
                     <div class="phone-notch"></div>
                     <div class="phone-screen">
                         <div class="phone-screen-carousel">
-                            <img src="screen-quest-hub.png" alt="Quest Hub" width="180" height="512" loading="lazy" decoding="async">
-                            <img src="screen-td-battle.png" alt="Tower Defense" width="214" height="512" loading="lazy" decoding="async">
-                            <img src="screen-td-prep.png" alt="Preparation" width="161" height="512" loading="lazy" decoding="async">
-                            <img src="screen-quest-complete.png" alt="Quest Complete" width="226" height="512" loading="lazy" decoding="async">
+                            <img src="screen-quest-hub.png" alt="" width="180" height="512" loading="lazy" decoding="async">
+                            <img src="screen-td-battle.png" alt="" width="214" height="512" loading="lazy" decoding="async">
+                            <img src="screen-td-prep.png" alt="" width="161" height="512" loading="lazy" decoding="async">
+                            <img src="screen-quest-complete.png" alt="" width="226" height="512" loading="lazy" decoding="async">
                         </div>
                     </div>
                 </div>
@@ -1494,15 +1567,15 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
 
             <div class="conn-arrows" data-anim>
                 <div class="conn-arrow sync">
-                    <span class="arrow-icon">&#8594;</span>
+                    <span class="arrow-icon" aria-hidden="true">&#8594;</span>
                     <span data-i18n="conn_sync">Sincroniza equipo, PC, huevos y pokedex</span>
                 </div>
                 <div class="conn-arrow cmd">
-                    <span class="arrow-icon">&#8592;</span>
+                    <span class="arrow-icon" aria-hidden="true">&#8592;</span>
                     <span data-i18n="conn_cmd">Gestiona tu equipo desde el movil</span>
                 </div>
                 <div class="conn-arrow cloud">
-                    <span class="arrow-icon">&#8593;</span>
+                    <span class="arrow-icon" aria-hidden="true">&#8593;</span>
                     <span data-i18n="conn_cloud">Copia de seguridad en la nube</span>
                 </div>
             </div>
@@ -1570,7 +1643,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
                 </div>
             </div>
             <div class="feature-card" data-anim>
-                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/egg.png" alt="Egg"
+                <img class="feature-card-sprite" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/egg.png" alt=""
                      onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/lucky-egg.png'" width="64" height="64" loading="lazy" decoding="async">
                 <div class="feature-card-content">
                     <h3 data-i18n="feat_egg_title">Eclosion de Huevos</h3>
@@ -1643,25 +1716,25 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
         <div class="screenshots-grid">
             <div>
                 <div class="screenshot-item" data-anim>
-                    <img src="screen-quest-hub.png" alt="Quest Hub" width="180" height="512" loading="lazy" decoding="async">
+                    <img src="screen-quest-hub.png" alt="Lista de misiones con la misión «Guardianes de las ruinas», su progreso y las recompensas" data-i18n-alt="alt_quest" width="180" height="512" loading="lazy" decoding="async">
                 </div>
                 <p class="screenshot-label" data-i18n="ss_quest">Hub de Misiones</p>
             </div>
             <div>
                 <div class="screenshot-item" data-anim>
-                    <img src="screen-td-battle.png" alt="Tower Defense" width="214" height="512" loading="lazy" decoding="async">
+                    <img src="screen-td-battle.png" alt="Mapa de defensa de torres en la oleada 3 de 5, con el equipo debajo" data-i18n-alt="alt_td" width="214" height="512" loading="lazy" decoding="async">
                 </div>
                 <p class="screenshot-label" data-i18n="ss_td">Tower Defense</p>
             </div>
             <div>
                 <div class="screenshot-item" data-anim>
-                    <img src="screen-td-prep.png" alt="Preparation" width="161" height="512" loading="lazy" decoding="async">
+                    <img src="screen-td-prep.png" alt="Panel de preparación entre oleadas con el mapa, la tienda y el estado del equipo" data-i18n-alt="alt_prep" width="161" height="512" loading="lazy" decoding="async">
                 </div>
                 <p class="screenshot-label" data-i18n="ss_prep">Preparacion</p>
             </div>
             <div>
                 <div class="screenshot-item" data-anim>
-                    <img src="screen-quest-complete.png" alt="Quest Complete" width="226" height="512" loading="lazy" decoding="async">
+                    <img src="screen-quest-complete.png" alt="Pantalla de acto completado con un diálogo y las recompensas" data-i18n-alt="alt_complete" width="226" height="512" loading="lazy" decoding="async">
                 </div>
                 <p class="screenshot-label" data-i18n="ss_complete">Quest Completada</p>
             </div>
@@ -1678,12 +1751,12 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
 
         <div class="legal-content">
             <div class="legal-card" data-anim>
-                <h3><span class="legal-icon warn">!</span> <span data-i18n="legal_disclaimer_title">Disclaimer</span></h3>
+                <h3><span class="legal-icon warn" aria-hidden="true">!</span> <span data-i18n="legal_disclaimer_title">Disclaimer</span></h3>
                 <p data-i18n="legal_disclaimer_text">Este es un proyecto de fan (fan-made) creado con fines educativos y de entretenimiento personal, sin animo de lucro. No se cobra, no se monetiza y no se pretende obtener beneficio economico de ninguna forma. La aplicacion se distribuye gratuitamente.</p>
             </div>
 
             <div class="legal-card" data-anim>
-                <h3><span class="legal-icon info">i</span> <span data-i18n="legal_ip_title">Propiedad Intelectual</span></h3>
+                <h3><span class="legal-icon info" aria-hidden="true">i</span> <span data-i18n="legal_ip_title">Propiedad Intelectual</span></h3>
                 <p data-i18n="legal_ip_text">Pokemon, los nombres de Pokemon, personajes, sprites y elementos relacionados son marcas registradas y propiedad intelectual de:</p>
                 <ul>
                     <li data-i18n="legal_ip_1">The Pokemon Company</li>
@@ -1695,7 +1768,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
             </div>
 
             <div class="legal-card" data-anim>
-                <h3><span class="legal-icon check">&#10003;</span> <span data-i18n="legal_assets_title">Atribuciones de Assets</span></h3>
+                <h3><span class="legal-icon check" aria-hidden="true">&#10003;</span> <span data-i18n="legal_assets_title">Atribuciones de Assets</span></h3>
                 <ul>
                     <li><strong>PokeAPI</strong> — <span data-i18n="legal_attr_pokeapi">Datos de Pokemon, movimientos, sprites estaticos. API abierta y gratuita.</span></li>
                     <li><strong>Pokemon Showdown</strong> — <span data-i18n="legal_attr_showdown">Sprites animados GIF. Proyecto open-source de la comunidad.</span></li>
@@ -1711,6 +1784,8 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
     </div>
 </section>
 
+</main>
+
 <!-- ==================== FOOTER ==================== -->
 <footer class="footer">
     <div class="container">
@@ -1720,7 +1795,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
                 <p data-i18n="footer_desc">Proyecto fan-made de mascota virtual Pokemon para WearOS y Android. Creado con amor por la comunidad Pokemon.</p>
             </div>
             <div class="footer-links">
-                <h4 data-i18n="footer_nav">Navegacion</h4>
+                <h2 data-i18n="footer_nav">Navegacion</h2>
                 <a href="#concept" data-i18n="nav_concept">Concepto</a>
                 <a href="#wearos" data-i18n="nav_wearos">WearOS</a>
                 <a href="#mobile" data-i18n="nav_mobile">Mobile</a>
@@ -1729,7 +1804,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
                 <a href="privacidad.html" data-i18n="footer_privacy">Privacidad</a>
             </div>
             <div class="footer-links">
-                <h4 data-i18n="footer_resources">Recursos</h4>
+                <h2 data-i18n="footer_resources">Recursos</h2>
                 <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokeAPI</a>
                 <a href="https://play.pokemonshowdown.com/" target="_blank" rel="noopener">Pokemon Showdown</a>
                 <a href="https://sprites.pmdcollab.org/" target="_blank" rel="noopener">PMD SpriteCollab</a>
@@ -1902,6 +1977,13 @@ const i18n = {
         dl_sha_desc: "Si el resultado de esta orden coincide con el código de tu descarga, el archivo ha llegado intacto.",
         dl_privacy: 'El juego lee tus pasos y la app del móvil guarda una copia de la partida en la nube. <a href="privacidad.html">Qué datos usa y cómo borrarlos</a>.',
         footer_privacy: "Privacidad",
+        alt_quest: "Lista de misiones con la misión «Guardianes de las ruinas», su progreso y las recompensas",
+        alt_td: "Mapa de defensa de torres en la oleada 3 de 5, con el equipo debajo",
+        alt_prep: "Panel de preparación entre oleadas con el mapa, la tienda y el estado del equipo",
+        alt_complete: "Pantalla de acto completado con un diálogo y las recompensas",
+        nav_menu: "Menú",
+        nav_label: "Principal",
+        skip: "Saltar al contenido",
     },
     en: {
         nav_concept: "Concept",
@@ -2061,6 +2143,13 @@ const i18n = {
         dl_sha_desc: "If the output of this command matches the code for your download, the file arrived intact.",
         dl_privacy: 'The game reads your steps and the phone app keeps a copy of your game in the cloud. <a href="privacidad.html#english">What data it uses and how to delete it</a>.',
         footer_privacy: "Privacy",
+        alt_quest: "Quest list showing the “Guardianes de las ruinas” quest, its progress and rewards",
+        alt_td: "Tower defense map on wave 3 of 5, with the team below",
+        alt_prep: "Preparation panel between waves with the map, shop and team status",
+        alt_complete: "Act completed screen with a dialogue and rewards",
+        nav_menu: "Menu",
+        nav_label: "Main",
+        skip: "Skip to content",
     }
 };
 
@@ -2071,7 +2160,8 @@ function setLang(lang) {
     document.documentElement.lang = lang;
 
     document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.textContent.trim() === lang.toUpperCase());
+        btn.classList.toggle('active', btn.lang === lang);
+        btn.setAttribute('aria-pressed', btn.lang === lang);
     });
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -2080,8 +2170,32 @@ function setLang(lang) {
             el.innerHTML = i18n[lang][key];
         }
     });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        el.alt = i18n[lang][el.dataset.i18nAlt];
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        el.setAttribute('aria-label', i18n[lang][el.dataset.i18nAria]);
+    });
     renderRelease();
 }
+
+// ========== MENÚ EN PANTALLAS PEQUEÑAS ==========
+const menuBtn = document.getElementById('menu-btn');
+const navLinks = document.getElementById('nav-links');
+
+function toggleMenu(open) {
+    navLinks.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+}
+
+menuBtn.addEventListener('click', () => toggleMenu(!navLinks.classList.contains('open')));
+navLinks.addEventListener('click', e => { if (e.target.closest('a')) toggleMenu(false); });
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        toggleMenu(false);
+        menuBtn.focus();
+    }
+});
 
 // ========== DATOS DE LA DESCARGA ==========
 // downloads/release.json lo escribe update-apks.sh tras comprobar los APK.
@@ -2140,11 +2254,15 @@ function initHero() {
         img.width = img.height = 50;
         img.src = spriteBase + p.id + '.gif';
         img.alt = p.name;
-        img.onclick = () => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hero-mini';
+        btn.onclick = () => {
             heroSprite.src = spriteBase + p.id + '.gif';
             heroSprite.alt = p.name;
         };
-        row.appendChild(img);
+        btn.appendChild(img);
+        row.appendChild(btn);
     });
 }
 
@@ -2175,7 +2293,7 @@ function rotateWatchSprite() {
 let watchTimer = null;
 new IntersectionObserver(entries => {
     clearInterval(watchTimer);
-    if (entries[entries.length - 1].isIntersecting) {
+    if (entries[entries.length - 1].isIntersecting && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         watchTimer = setInterval(rotateWatchSprite, 4000);
     }
 }).observe(document.getElementById('watch-sprite'));
@@ -2226,8 +2344,8 @@ class Particle {
     }
 }
 
-// En pantallas pequeñas no hay partículas: gastan batería y tapan el texto
-const wideScreen = window.matchMedia('(min-width: 769px)');
+// Sin partículas en pantallas pequeñas ni con movimiento reducido
+const wideScreen = window.matchMedia('(min-width: 769px) and (prefers-reduced-motion: no-preference)');
 let animating = false;
 
 function animateParticles() {
