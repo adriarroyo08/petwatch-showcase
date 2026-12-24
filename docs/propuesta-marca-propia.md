@@ -23,13 +23,14 @@ Los recuentos salen de `master` de PetWatch1 el 24 de diciembre de 2026 (`70009c
 | Elemento | Dónde | Cambio |
 |---|---|---|
 | Nombre | Título, cabecera, portada, pie, metadatos y `privacidad.html` | Nombre nuevo |
-| Dibujos | Portada, miniaturas, reloj, tarjetas y conexión, enlazados desde PokeAPI | Dibujos propios, servidos desde la web |
-| Textos | Los dos idiomas de `index.html`: criaturas, tipos, Terastalización, Orbe Tera, Liga, Kanto, Elite Four, EV | Términos propios |
+| Dibujos | Portada, miniaturas, reloj, tarjetas y conexión, enlazados desde PokeAPI (`preconnect` a `raw.githubusercontent.com`) | Dibujos propios, servidos desde la web (`favicon.svg` ya es propio) |
+| Textos | Los dos idiomas de `index.html`: criaturas, tipos, Pokédex, Pokédolares, Shiny, Terastalización, Orbe Tera, Liga, Kanto, Elite Four, EV | Términos propios |
 | Capturas | Los cuatro `screen-*.png` | Capturas nuevas del juego |
 | Imagen para compartir | `og-image.png` (nombre y dos criaturas) | Imagen nueva |
 | Sección legal | Titulares, atribuciones y pie | Reescribir según lo que quede |
+| Privacidad | `privacidad.html`: mención a `pokeapi.co`, `raw.githubusercontent.com`, `play.pokemonshowdown.com` y enlace al repo | Actualizar servicios externos y enlace si cambian |
 | Dominio | `pokepet.automatito.win` en `canonical`, Open Graph, `robots.txt` y `sitemap.xml` | Dominio nuevo, con redirección desde el actual |
-| Descargas | Enlaces y órdenes `PokemonPet-*.apk` en `index.html` y `update-apks.sh` | Nombres nuevos |
+| Descargas | Enlaces y órdenes `PokemonPet-*.apk` en `index.html` y `update-apks.sh` (`REPO_DIR`) | Nombres nuevos |
 
 ## Qué cambia en PetWatch1
 
@@ -43,6 +44,7 @@ Los recuentos salen de `master` de PetWatch1 el 24 de diciembre de 2026 (`70009c
 | APK, `PokemonPet-WearOS-*` y `PokemonPet-Mobile-*` | `.github/workflows/release-on-merge.yml` y la skill `publicar-mystore` |
 | Rutas de sincronización, `/pokemon/...` | `SyncPaths.kt` de los dos módulos y el manifiesto del móvil |
 | Firebase | `google-services.json` va ligado al identificador: hay que registrar la app nueva |
+| Proyecto y CI | `settings.gradle.kts` (`rootProject.name`), variables `POKEPET_*`, webhook `petwatch-release` y repositorios de GitHub si se renombran |
 | Documentos | README, `docs/legal/` y notas de la release |
 
 Cambiar el `applicationId` crea una app distinta para Android: se instala al lado de la anterior y no ve su partida. Si se va a cambiar, es mejor hacerlo antes de la primera publicación. El `namespace`, el nombre de las clases y las rutas de sincronización no los ve quien juega y pueden esperar.
@@ -52,7 +54,7 @@ Cambiar el `applicationId` crea una app distinta para Android: se instala al lad
 - 121 referencias a `PokeAPI/sprites`, 3 a `msikma/pokesprite`, 1 a `PMDCollab/SpriteCollab` y 1 a `pagefaultgames/pokerogue`, además de los animados de `play.pokemonshowdown.com`.
 - `SpriteResolver.kt` reúne parte de las direcciones; el resto está repartido por unas 60 clases.
 - Cada criatura necesita como mínimo frente, espalda, variante de color y animación para el hábitat.
-- Hay 128 recursos en `mobile/.../drawable` y 41 en `app/.../drawable-nodpi`. Hay que revisar uno a uno cuáles son propios: los de hábitats, biomas y estadísticas quizá valgan; los de Deoxys, Eevee, Lugia, Celebi y Torre Lavanda, no.
+- Hay 128 recursos en `mobile/.../drawable` y 41 en `app/.../drawable-nodpi`. Hay que revisar uno a uno cuáles son propios: los de hábitats, biomas y estadísticas quizá valgan; los de Deoxys, Eevee, Lugia, Celebi y Torre Lavanda, no. En `app/.../drawable` y `drawable-round` también están `ic_pokeball.xml`, `pokeball1.png`–`pokeball3.png`, `splash_icon.xml` y `tile_preview.png`.
 - También los fondos y efectos del Tower Defense, en `mobile/src/main/assets/td`.
 
 ### Datos y mecánicas
