@@ -951,6 +951,12 @@
             font-weight: 500;
         }
 
+        /* ========== FAQ ========== */
+        .faq { padding: 120px 0; }
+        .faq-list { max-width: 700px; margin: 40px auto 0; }
+        .faq-list p { color: var(--gray-light); font-size: 15px; padding-bottom: 16px; }
+        .faq-list a { color: var(--gold); }
+
         /* ========== LEGAL ========== */
         .legal {
             padding: 120px 0;
@@ -1325,6 +1331,7 @@
         <li><a href="#mobile" data-i18n="nav_mobile">Mobile</a></li>
         <li><a href="#connection" data-i18n="nav_connection">Conexion</a></li>
         <li><a href="#features" data-i18n="nav_features">Features</a></li>
+        <li><a href="#faq" data-i18n="nav_faq">Preguntas</a></li>
         <li><a href="#legal" data-i18n="nav_legal">Legal</a></li>
     </ul>
     <div class="lang-selector" role="group" aria-label="Idioma / Language">
@@ -1742,6 +1749,56 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
     </div>
 </section>
 
+<!-- ==================== FAQ ==================== -->
+<section class="faq" id="faq">
+    <div class="container">
+        <div class="gradient-line"></div>
+        <h2 class="section-title" data-i18n="faq_title">Preguntas frecuentes</h2>
+        <div class="faq-list">
+            <details class="install">
+                <summary data-i18n="faq_q1">¿Qué necesito para jugar?</summary>
+                <p data-i18n="faq_a1">Un reloj con Wear OS 4 o posterior. La app del móvil es opcional y pide Android 8 o posterior.</p>
+            </details>
+            <details class="install">
+                <summary data-i18n="faq_q2">¿Puedo jugar sin reloj?</summary>
+                <p data-i18n="faq_a2">No. La partida vive en el reloj, y la app del móvil recibe de él tu equipo y tu progreso.</p>
+            </details>
+            <details class="install">
+                <summary data-i18n="faq_q3">¿Puedo jugar sin la app del móvil?</summary>
+                <p data-i18n="faq_a3">Sí. El juego del reloj funciona solo. Necesita internet para descargar las imágenes y los datos que todavía no tenga guardados.</p>
+            </details>
+            <details class="install">
+                <summary data-i18n="faq_q4">¿Funciona con iPhone o Apple Watch?</summary>
+                <p data-i18n="faq_a4">No. Solo hay versiones para Wear OS y Android.</p>
+            </details>
+            <details class="install">
+                <summary data-i18n="faq_q5">¿Cuánto cuesta?</summary>
+                <p data-i18n="faq_a5">Nada. No tiene anuncios ni compras, y se hace sin ánimo de lucro.</p>
+            </details>
+            <details class="install">
+                <summary data-i18n="faq_q6">¿Es un juego oficial?</summary>
+                <p data-i18n="faq_a6">No. Es un proyecto de fan, sin relación con los titulares de la marca. Lo explicamos en el <a href="#legal">aviso legal</a>.</p>
+            </details>
+            <details class="install">
+                <summary data-i18n="faq_q7">¿Por qué Android me avisa al instalarlo?</summary>
+                <p data-i18n="faq_a7">Porque el archivo no viene de Google Play, y Android avisa con cualquier app de fuera de la tienda. Descárgalo solo desde esta web y, si quieres asegurarte de que ha llegado intacto, <a href="#download">comprueba su SHA-256</a>.</p>
+            </details>
+            <details class="install">
+                <summary data-i18n="faq_q8">¿Cómo se actualiza?</summary>
+                <p data-i18n="faq_a8">No se actualiza solo. Descarga aquí la versión nueva e instálala encima, sin desinstalar la anterior, para conservar la partida. Si Android dice que hay un conflicto con la app instalada, no la desinstales sin tener antes una copia: borrarías la partida del reloj.</p>
+            </details>
+            <details class="install">
+                <summary data-i18n="faq_q9">¿Qué datos recoge?</summary>
+                <p data-i18n="faq_a9">El reloj lee tus pasos. Si usas la app del móvil, se guarda una copia de la partida en la nube, con el total de pasos. Está todo en la página de <a href="privacidad.html">privacidad</a>.</p>
+            </details>
+            <details class="install">
+                <summary data-i18n="faq_q10">¿Cómo lo desinstalo?</summary>
+                <p data-i18n="faq_a10">Como cualquier otra app, desde los ajustes del reloj y del móvil. Se borra la partida guardada en ese dispositivo, pero no la copia de la nube.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
 <!-- ==================== LEGAL ==================== -->
 <section class="legal" id="legal">
     <div class="container">
@@ -1801,6 +1858,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
                 <a href="#mobile" data-i18n="nav_mobile">Mobile</a>
                 <a href="#features" data-i18n="nav_features">Features</a>
                 <a href="#download" data-i18n="nav_download">Descarga</a>
+                <a href="#faq" data-i18n="nav_faq">Preguntas</a>
                 <a href="privacidad.html" data-i18n="footer_privacy">Privacidad</a>
             </div>
             <div class="footer-links">
@@ -1984,6 +2042,28 @@ const i18n = {
         nav_menu: "Menú",
         nav_label: "Principal",
         skip: "Saltar al contenido",
+        faq_title: "Preguntas frecuentes",
+        nav_faq: "Preguntas",
+        faq_q1: "¿Qué necesito para jugar?",
+        faq_a1: "Un reloj con Wear OS 4 o posterior. La app del móvil es opcional y pide Android 8 o posterior.",
+        faq_q2: "¿Puedo jugar sin reloj?",
+        faq_a2: "No. La partida vive en el reloj, y la app del móvil recibe de él tu equipo y tu progreso.",
+        faq_q3: "¿Puedo jugar sin la app del móvil?",
+        faq_a3: "Sí. El juego del reloj funciona solo. Necesita internet para descargar las imágenes y los datos que todavía no tenga guardados.",
+        faq_q4: "¿Funciona con iPhone o Apple Watch?",
+        faq_a4: "No. Solo hay versiones para Wear OS y Android.",
+        faq_q5: "¿Cuánto cuesta?",
+        faq_a5: "Nada. No tiene anuncios ni compras, y se hace sin ánimo de lucro.",
+        faq_q6: "¿Es un juego oficial?",
+        faq_a6: 'No. Es un proyecto de fan, sin relación con los titulares de la marca. Lo explicamos en el <a href="#legal">aviso legal</a>.',
+        faq_q7: "¿Por qué Android me avisa al instalarlo?",
+        faq_a7: 'Porque el archivo no viene de Google Play, y Android avisa con cualquier app de fuera de la tienda. Descárgalo solo desde esta web y, si quieres asegurarte de que ha llegado intacto, <a href="#download">comprueba su SHA-256</a>.',
+        faq_q8: "¿Cómo se actualiza?",
+        faq_a8: "No se actualiza solo. Descarga aquí la versión nueva e instálala encima, sin desinstalar la anterior, para conservar la partida. Si Android dice que hay un conflicto con la app instalada, no la desinstales sin tener antes una copia: borrarías la partida del reloj.",
+        faq_q9: "¿Qué datos recoge?",
+        faq_a9: 'El reloj lee tus pasos. Si usas la app del móvil, se guarda una copia de la partida en la nube, con el total de pasos. Está todo en la página de <a href="privacidad.html">privacidad</a>.',
+        faq_q10: "¿Cómo lo desinstalo?",
+        faq_a10: "Como cualquier otra app, desde los ajustes del reloj y del móvil. Se borra la partida guardada en ese dispositivo, pero no la copia de la nube.",
     },
     en: {
         nav_concept: "Concept",
@@ -2150,6 +2230,28 @@ const i18n = {
         nav_menu: "Menu",
         nav_label: "Main",
         skip: "Skip to content",
+        faq_title: "Frequently asked questions",
+        nav_faq: "FAQ",
+        faq_q1: "What do I need to play?",
+        faq_a1: "A watch with Wear OS 4 or later. The phone app is optional and requires Android 8 or later.",
+        faq_q2: "Can I play without a watch?",
+        faq_a2: "No. Your game lives on the watch, and the phone app gets your team and progress from it.",
+        faq_q3: "Can I play without the phone app?",
+        faq_a3: "Yes. The watch game works on its own. It needs internet to download any images and data it has not stored yet.",
+        faq_q4: "Does it work with iPhone or Apple Watch?",
+        faq_a4: "No. It is only available for Wear OS and Android.",
+        faq_q5: "How much does it cost?",
+        faq_a5: "Nothing. It has no ads or purchases and is a non-profit project.",
+        faq_q6: "Is this an official game?",
+        faq_a6: 'No. It is a fan project with no connection to the trademark owners. See the <a href="#legal">legal notice</a>.',
+        faq_q7: "Why does Android warn me when I install it?",
+        faq_a7: 'Because the file does not come from Google Play, and Android warns about any app from outside the store. Only download it from this site and, to make sure it arrived intact, <a href="#download">check its SHA-256</a>.',
+        faq_q8: "How do I update it?",
+        faq_a8: "It does not update itself. Download the new version here and install it over the old one, without uninstalling, to keep your game. If Android reports a conflict with the installed app, do not uninstall it without a backup first: that would delete the game on your watch.",
+        faq_q9: "What data does it collect?",
+        faq_a9: 'The watch reads your steps. If you use the phone app, a copy of your game is kept in the cloud, including your total steps. The <a href="privacidad.html#english">privacy page</a> has the details.',
+        faq_q10: "How do I uninstall it?",
+        faq_a10: "Like any other app, from the settings on your watch and phone. This deletes the game stored on that device, but not the cloud copy.",
     }
 };
 
