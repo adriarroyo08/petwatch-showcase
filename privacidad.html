@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacidad — PokemonPet</title>
+    <meta name="description" content="Qué datos usa el juego en el reloj y en el móvil, dónde se guardan y cómo borrarlos.">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #0a0a0a; color: #e4e4e4; font: 17px/1.65 system-ui, sans-serif; }
+        header, main { max-width: 760px; margin: 0 auto; padding: 24px 20px; }
+        header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+        a { color: #FFD700; }
+        :focus-visible { outline: 3px solid #FFD700; outline-offset: 3px; }
+        h1, h2, h3 { color: #fff; line-height: 1.25; }
+        h1, #english h2 { font-size: 30px; margin: 12px 0; }
+        h2, h3 { font-size: 20px; margin: 34px 0 8px; }
+        .summary { border: 1px solid rgba(255, 215, 0, .35); background: rgba(255, 215, 0, .08); border-radius: 12px; padding: 4px 20px; }
+        #english { border-top: 1px solid #444; margin-top: 60px; padding-top: 40px; }
+        li { margin-bottom: 6px; }
+    </style>
+</head>
+<body>
+<header>
+    <a href="./">← Volver a la web</a>
+    <a href="#english" lang="en">English version</a>
+</header>
+<main>
+<article>
+    <h1>Privacidad</h1>
+    <p>Revisado el 24 de diciembre de 2026 con el código de la versión 2026-12-01.</p>
+
+    <div class="summary">
+        <ul>
+            <li>El juego no tiene anuncios, compras ni herramientas de analítica.</li>
+            <li>El reloj lee tus pasos y guarda la partida en el propio reloj.</li>
+            <li>La app del móvil es opcional. Pide entrar con correo o como invitado, y en los dos casos sube una copia de la partida a Firebase, de Google. Esa copia incluye el total de pasos acumulados en el juego.</li>
+        </ul>
+    </div>
+
+    <h2>En el reloj</h2>
+    <ul>
+        <li><strong>Pasos.</strong> Con tu permiso de actividad física, lee el número de pasos del día para dar experiencia y abrir huevos. No lee el pulso ni la ubicación.</li>
+        <li><strong>Partida.</strong> Equipo, huevos, inventario, dinero del juego y progreso se guardan en el almacenamiento de la app.</li>
+        <li><strong>Notificaciones.</strong> Los avisos del juego se generan en el propio reloj. Puedes negar ese permiso.</li>
+    </ul>
+
+    <h2>Entre el reloj y el móvil</h2>
+    <p>Si instalas las dos apps, se pasan la partida y los pasos (los del día y el total) mediante Wearable Data Layer, el sistema de Google Play Services para relojes emparejados.</p>
+
+    <h2>En el móvil y en la nube</h2>
+    <p>Para entrar en la app del móvil hay que elegir una de estas opciones, que gestiona Firebase Authentication:</p>
+    <ul>
+        <li><strong>Cuenta con correo y contraseña.</strong> Firebase guarda el correo y gestiona la contraseña. La app pone como nombre de la cuenta la parte del correo anterior a la @.</li>
+        <li><strong>Invitado.</strong> Firebase crea un identificador anónimo, sin correo.</li>
+    </ul>
+    <p>Con la sesión iniciada y el reloj conectado, la app sube sola una copia de la partida a Cloud Firestore, también de Google. También puedes guardar partidas a mano en tres ranuras. La copia lleva tu equipo, huevos, inventario, dinero del juego, logros, progreso, total de pasos acumulados, fecha de la copia y el identificador de tu cuenta.</p>
+
+    <h2>Servicios externos</h2>
+    <p>Las apps descargan imágenes y datos del juego de <code>pokeapi.co</code>, <code>raw.githubusercontent.com</code> (GitHub) y <code>play.pokemonshowdown.com</code>. No les mandan tu partida, tus pasos ni tu cuenta, pero, como en cualquier conexión, esos servicios y los de Google reciben tu dirección IP y aplican sus propias políticas. La de Firebase está en <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
+
+    <h2>Copia de seguridad de Android</h2>
+    <p>Si la tienes activada en tu dispositivo, Android puede incluir los datos de las apps en la copia de tu cuenta de Google. Se controla en los ajustes del sistema.</p>
+
+    <h2>Cómo borrar tus datos</h2>
+    <ul>
+        <li><strong>En el reloj y en el móvil:</strong> desinstala la app o borra sus datos en los ajustes.</li>
+        <li><strong>Partidas guardadas a mano en la nube:</strong> bórralas en el perfil de la app del móvil.</li>
+        <li><strong>Copia automática y cuenta:</strong> la app todavía no tiene un botón para borrarlas, y desinstalarla no las elimina. Para pedirlo, <a href="https://github.com/adriarroyo08/petwatch-showcase/issues">abre una incidencia en GitHub</a>. Es una página pública: no escribas allí tu correo ni otros datos personales.</li>
+    </ul>
+
+    <h2>Esta web</h2>
+    <p>No usa cookies propias ni analítica. Las imágenes animadas se cargan desde GitHub y la web pasa por Cloudflare, así que ambos reciben tu dirección IP.</p>
+</article>
+
+<article id="english" lang="en">
+    <h2>Privacy</h2>
+    <p>Reviewed on 24 December 2026 against the code of version 2026-12-01.</p>
+
+    <div class="summary">
+        <ul>
+            <li>The game has no ads, purchases or analytics tools.</li>
+            <li>The watch reads your steps and stores your game on the watch itself.</li>
+            <li>The phone app is optional. It asks you to sign in with email or as a guest, and either way it uploads a copy of your game to Google's Firebase. That copy includes your total steps counted in the game.</li>
+        </ul>
+    </div>
+
+    <h3>On the watch</h3>
+    <ul>
+        <li><strong>Steps.</strong> With your physical activity permission, it reads your daily step count to award experience and hatch eggs. It does not read your heart rate or location.</li>
+        <li><strong>Your game.</strong> Team, eggs, inventory, in-game money and progress are kept in the app's storage.</li>
+        <li><strong>Notifications.</strong> Game alerts are generated on the watch itself. You can deny that permission.</li>
+    </ul>
+
+    <h3>Between the watch and the phone</h3>
+    <p>If you install both apps, they exchange your game and your steps (today's and the total) through Wearable Data Layer, the Google Play Services system for paired watches.</p>
+
+    <h3>On the phone and in the cloud</h3>
+    <p>To use the phone app you have to choose one of these options, handled by Firebase Authentication:</p>
+    <ul>
+        <li><strong>Email and password account.</strong> Firebase stores the email and handles the password. The app sets the account name to the part of the email before the @.</li>
+        <li><strong>Guest.</strong> Firebase creates an anonymous identifier, with no email.</li>
+    </ul>
+    <p>While you are signed in and the watch is connected, the app automatically uploads a copy of your game to Cloud Firestore, also from Google. You can also save games manually in three slots. The copy contains your team, eggs, inventory, in-game money, achievements, progress, total steps, the date of the copy and your account identifier.</p>
+
+    <h3>External services</h3>
+    <p>The apps download game images and data from <code>pokeapi.co</code>, <code>raw.githubusercontent.com</code> (GitHub) and <code>play.pokemonshowdown.com</code>. They do not send them your game, steps or account but, as with any connection, those services and Google's receive your IP address and apply their own policies. Firebase's is at <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
+
+    <h3>Android backup</h3>
+    <p>If it is turned on for your device, Android may include app data in your Google account backup. You control this in the system settings.</p>
+
+    <h3>How to delete your data</h3>
+    <ul>
+        <li><strong>On the watch and the phone:</strong> uninstall the app or clear its data in settings.</li>
+        <li><strong>Games saved manually in the cloud:</strong> delete them from your profile in the phone app.</li>
+        <li><strong>Automatic copy and account:</strong> the app does not have a button to delete them yet, and uninstalling does not remove them. To request it, <a href="https://github.com/adriarroyo08/petwatch-showcase/issues">open an issue on GitHub</a>. That page is public: do not post your email or other personal data there.</li>
+    </ul>
+
+    <h3>This website</h3>
+    <p>It uses no cookies of its own and no analytics. Animated images load from GitHub and the site goes through Cloudflare, so both receive your IP address.</p>
+</article>
+</main>
+</body>
+</html>
