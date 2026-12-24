@@ -5,18 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PokemonPet — Tu Mascota Virtual Pokemon</title>
     <meta name="description" content="PokemonPet: aplicacion fan-made de mascota virtual Pokemon para WearOS y Android. Cuida, entrena y lucha con tus Pokemon desde tu muneca.">
-    <meta property="og:title" content="PokemonPet — Tu Mascota Virtual Pokemon" />
-    <meta property="og:description" content="Cuida, entrena y lucha con tus Pokemon desde tu smartwatch. WearOS + Android." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://pokepet.automatito.win/" />
-    <meta property="og:locale" content="es_ES" />
-    <meta property="og:image" content="https://pokepet.automatito.win/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PokemonPet — Tu Mascota Virtual Pokemon" />
-    <meta name="twitter:description" content="Cuida, entrena y lucha con tus Pokemon desde tu smartwatch." />
-    <meta name="twitter:image" content="https://pokepet.automatito.win/og-image.png" />
+    <meta property="og:title" content="PokemonPet — Tu Mascota Virtual Pokemon">
+    <meta property="og:description" content="Cuida, entrena y lucha con tus Pokemon desde tu smartwatch. WearOS + Android.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="canonical" href="https://pokepet.automatito.win/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:site_name" content="PokemonPet">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pokepet.automatito.win/">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:image" content="https://pokepet.automatito.win/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logotipo de PokemonPet sobre fondo oscuro, con las palabras WearOS, Android, batallas y roguelike">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PokemonPet — Tu Mascota Virtual Pokemon">
+    <meta name="twitter:description" content="Cuida, entrena y lucha con tus Pokemon desde tu smartwatch.">
+    <meta name="twitter:image" content="https://pokepet.automatito.win/og-image.png">
+    <meta name="twitter:image:alt" content="Logotipo de PokemonPet sobre fondo oscuro, con las palabras WearOS, Android, batallas y roguelike">
     <link rel="preconnect" href="https://raw.githubusercontent.com">
     <link rel="preload" href="fonts/orbitron-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -2259,6 +2266,7 @@ let currentLang = 'es';
 
 function setLang(lang) {
     currentLang = lang;
+    try { localStorage.setItem('lang', lang); } catch (e) { /* sin almacenamiento: no se recuerda */ }
     document.documentElement.lang = lang;
 
     document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -2496,6 +2504,10 @@ document.querySelectorAll('.concept-card, .feature-card, .screenshot-item, .down
 });
 
 // ========== INIT ==========
+try {
+    if (localStorage.getItem('lang') === 'en') setLang('en');
+} catch (e) { /* sin almacenamiento: se queda en español */ }
+
 // Las miniaturas pesan casi 1 MB: se piden cuando ya ha cargado lo principal
 if (document.readyState === 'complete') initHero();
 else window.addEventListener('load', initHero);
