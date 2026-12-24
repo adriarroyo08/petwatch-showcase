@@ -791,6 +791,8 @@
             image-rendering: pixelated;
             object-fit: contain;
         }
+        .conn-device-icon.conn-watch { border-color: var(--red); }
+        .conn-device-icon.conn-phone { border-color: var(--gold); }
 
         .conn-device-label {
             font-weight: 700;
@@ -1020,6 +1022,7 @@
             font-size: 14px;
             line-height: 1.8;
         }
+        .legal-note { margin-top: 15px; }
 
         .legal-card ul {
             list-style: none;
@@ -1433,14 +1436,14 @@ adb install -r PokemonPet-WearOS-latest.apk</code></pre></li>
                 <summary><span data-i18n="dl_how_phone">En el móvil</span></summary>
                 <ol>
                     <li><span data-i18n="dl_p1">Descarga desde el móvil el archivo «para el móvil» y ábrelo.</span></li>
-                    <li><span data-i18n="dl_p2">Android avisará de que el navegador no puede instalar apps. Pulsa <strong>Ajustes</strong>, activa <strong>Permitir de está fuente</strong> y vuelve atrás.</span></li>
+                    <li><span data-i18n="dl_p2">Android avisará de que el navegador no puede instalar apps. Pulsa <strong>Ajustes</strong>, activa <strong>Permitir de esta fuente</strong> y vuelve atrás.</span></li>
                     <li><span data-i18n="dl_p3">Pulsa <strong>Instalar</strong>. Play Protect puede mostrar un aviso porque la app no viene de Google Play.</span></li>
                     <li><span data-i18n="dl_p4">Cuando termines, puedes volver a quitar ese permiso al navegador.</span></li>
                 </ol>
             </details>
             <details class="install">
                 <summary><span data-i18n="dl_sha_title">Comprobar el archivo (SHA-256)</span></summary>
-                <p data-i18n="dl_sha_desc">Si el resultado de está orden coincide con el código de tu descarga, el archivo ha llegado intacto.</p>
+                <p data-i18n="dl_sha_desc">Si el resultado de esta orden coincide con el código de tu descarga, el archivo ha llegado intacto.</p>
                 <pre tabindex="0"><code># Windows
 certutil -hashfile PokemonPet-WearOS-latest.apk SHA256
 # macOS
@@ -1572,7 +1575,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
 
         <div class="connection-diagram">
             <div class="conn-device" data-anim>
-                <div class="conn-device-icon" style="border-color: var(--red);">
+                <div class="conn-device-icon conn-watch">
                     <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/6.gif" alt="Charizard" width="80" height="80" loading="lazy" decoding="async">
                 </div>
                 <div class="conn-device-label">WearOS</div>
@@ -1595,7 +1598,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
             </div>
 
             <div class="conn-device" data-anim>
-                <div class="conn-device-icon" style="border-color: var(--gold);">
+                <div class="conn-device-icon conn-phone">
                     <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/150.gif" alt="Mewtwo" width="80" height="80" loading="lazy" decoding="async">
                 </div>
                 <div class="conn-device-label">Android</div>
@@ -1788,7 +1791,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
             </details>
             <details class="install">
                 <summary data-i18n="faq_q7">¿Por qué Android me avisa al instalarlo?</summary>
-                <p data-i18n="faq_a7">Porque el archivo no viene de Google Play, y Android avisa con cualquier app de fuera de la tienda. Descárgalo solo desde está web y, si quieres asegurarte de que ha llegado intacto, <a href="#download">comprueba su SHA-256</a>.</p>
+                <p data-i18n="faq_a7">Porque el archivo no viene de Google Play, y Android avisa con cualquier app de fuera de la tienda. Descárgalo solo desde esta web y, si quieres asegurarte de que ha llegado intacto, <a href="#download">comprueba su SHA-256</a>.</p>
             </details>
             <details class="install">
                 <summary data-i18n="faq_q8">¿Cómo se actualiza?</summary>
@@ -1828,7 +1831,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
                     <li data-i18n="legal_ip_3">Game Freak Inc.</li>
                     <li data-i18n="legal_ip_4">Creatures Inc.</li>
                 </ul>
-                <p style="margin-top: 15px;" data-i18n="legal_ip_noaffil">Este proyecto NO está afiliado, patrocinado, respaldado ni aprobado por ninguna de estas empresas.</p>
+                <p class="legal-note" data-i18n="legal_ip_noaffil">Este proyecto NO está afiliado, patrocinado, respaldado ni aprobado por ninguna de estas empresas.</p>
             </div>
 
             <div class="legal-card" data-anim>
@@ -2022,7 +2025,7 @@ const i18n = {
         dl_install_intro: "Son archivos APK de fuera de Google Play, así que Android te pedirá permiso para instalarlos.",
         dl_how_phone: "En el móvil",
         dl_p1: "Descarga desde el móvil el archivo «para el móvil» y ábrelo.",
-        dl_p2: "Android avisará de que el navegador no puede instalar apps. Pulsa <strong>Ajustes</strong>, activa <strong>Permitir de está fuente</strong> y vuelve atrás.",
+        dl_p2: "Android avisará de que el navegador no puede instalar apps. Pulsa <strong>Ajustes</strong>, activa <strong>Permitir de esta fuente</strong> y vuelve atrás.",
         dl_p3: "Pulsa <strong>Instalar</strong>. Play Protect puede mostrar un aviso porque la app no viene de Google Play.",
         dl_p4: "Cuando termines, puedes volver a quitar ese permiso al navegador.",
         dl_how_watch_phone: "En el reloj, desde el móvil",
@@ -2037,7 +2040,7 @@ const i18n = {
         dl_a4: "Al terminar, desactiva la depuración en el reloj.",
         dl_menus: "Los nombres de los menús cambian un poco según la marca.",
         dl_sha_title: "Comprobar el archivo (SHA-256)",
-        dl_sha_desc: "Si el resultado de está orden coincide con el código de tu descarga, el archivo ha llegado intacto.",
+        dl_sha_desc: "Si el resultado de esta orden coincide con el código de tu descarga, el archivo ha llegado intacto.",
         dl_privacy: 'El juego lee tus pasos y la app del móvil guarda una copia de la partida en la nube. <a href="privacidad.html">Qué datos usa y cómo borrarlos</a>.',
         footer_privacy: "Privacidad",
         alt_quest: "Lista de misiones con la misión «Guardianes de las ruinas», su progreso y las recompensas",
@@ -2062,7 +2065,7 @@ const i18n = {
         faq_q6: "¿Es un juego oficial?",
         faq_a6: 'No. Es un proyecto de fan, sin relación con los titulares de la marca. Lo explicamos en el <a href="#legal">aviso legal</a>.',
         faq_q7: "¿Por qué Android me avisa al instalarlo?",
-        faq_a7: 'Porque el archivo no viene de Google Play, y Android avisa con cualquier app de fuera de la tienda. Descárgalo solo desde está web y, si quieres asegurarte de que ha llegado intacto, <a href="#download">comprueba su SHA-256</a>.',
+        faq_a7: 'Porque el archivo no viene de Google Play, y Android avisa con cualquier app de fuera de la tienda. Descárgalo solo desde esta web y, si quieres asegurarte de que ha llegado intacto, <a href="#download">comprueba su SHA-256</a>.',
         faq_q8: "¿Cómo se actualiza?",
         faq_a8: "No se actualiza solo. Descarga aquí la versión nueva e instálala encima, sin desinstalar la anterior, para conservar la partida. Si Android dice que hay un conflicto con la app instalada, no la desinstales sin tener antes una copia: borrarías la partida del reloj.",
         faq_q9: "¿Qué datos recoge?",
@@ -2386,6 +2389,7 @@ const watchPokemons = [
 
 let watchIndex = 0;
 function rotateWatchSprite() {
+    if (document.hidden) return;
     watchIndex = (watchIndex + 1) % watchPokemons.length;
     const sprite = document.getElementById('watch-sprite');
     const name = document.getElementById('watch-name');
@@ -2457,8 +2461,8 @@ const wideScreen = window.matchMedia('(min-width: 769px) and (prefers-reduced-mo
 let animating = false;
 
 function animateParticles() {
-    if (!wideScreen.matches) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!wideScreen.matches || document.hidden) {
+        if (!wideScreen.matches) ctx.clearRect(0, 0, canvas.width, canvas.height);
         animating = false;
         return;
     }
@@ -2471,13 +2475,14 @@ function animateParticles() {
 }
 
 function startParticles() {
-    if (animating || !wideScreen.matches) return;
+    if (animating || !wideScreen.matches || document.hidden) return;
     while (particles.length < 60) particles.push(new Particle());
     animating = true;
     animateParticles();
 }
 
 wideScreen.addEventListener('change', startParticles);
+document.addEventListener('visibilitychange', startParticles);
 startParticles();
 
 // ========== SCROLL ANIMATIONS ==========
