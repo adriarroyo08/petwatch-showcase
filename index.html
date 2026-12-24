@@ -2380,6 +2380,7 @@ const watchPokemons = [
 
 let watchIndex = 0;
 function rotateWatchSprite() {
+    if (document.hidden) return;
     watchIndex = (watchIndex + 1) % watchPokemons.length;
     const sprite = document.getElementById('watch-sprite');
     const name = document.getElementById('watch-name');
@@ -2451,8 +2452,8 @@ const wideScreen = window.matchMedia('(min-width: 769px) and (prefers-reduced-mo
 let animating = false;
 
 function animateParticles() {
-    if (!wideScreen.matches) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!wideScreen.matches || document.hidden) {
+        if (!wideScreen.matches) ctx.clearRect(0, 0, canvas.width, canvas.height);
         animating = false;
         return;
     }
@@ -2465,13 +2466,14 @@ function animateParticles() {
 }
 
 function startParticles() {
-    if (animating || !wideScreen.matches) return;
+    if (animating || !wideScreen.matches || document.hidden) return;
     while (particles.length < 60) particles.push(new Particle());
     animating = true;
     animateParticles();
 }
 
 wideScreen.addEventListener('change', startParticles);
+document.addEventListener('visibilitychange', startParticles);
 startParticles();
 
 // ========== SCROLL ANIMATIONS ==========
