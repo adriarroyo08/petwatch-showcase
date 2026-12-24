@@ -1067,6 +1067,8 @@
             font-size: 14px;
         }
         .download-warn { margin-top: 25px; }
+        .download-privacy { margin-top: 18px; font-size: 14px; color: var(--gray-light); }
+        .download-privacy a { color: var(--gold); }
         .apk-info {
             margin-top: 20px;
             font-size: 13px;
@@ -1292,6 +1294,8 @@
             </div>
         </div>
         <p class="download-warn" data-i18n="dl_warn">No instales en el móvil el archivo del reloj: las dos apps comparten identificador y una sustituiría a la otra.</p>
+
+        <p class="download-privacy" data-i18n="dl_privacy">El juego lee tus pasos y la app del móvil guarda una copia de la partida en la nube. <a href="privacidad.html">Qué datos usa y cómo borrarlos</a>.</p>
 
         <div class="download-instructions">
             <h3 data-i18n="dl_install_title">Cómo se instala</h3>
@@ -1700,6 +1704,7 @@ sha256sum PokemonPet-WearOS-latest.apk</code></pre>
                 <a href="#mobile" data-i18n="nav_mobile">Mobile</a>
                 <a href="#features" data-i18n="nav_features">Features</a>
                 <a href="#download" data-i18n="nav_download">Descarga</a>
+                <a href="privacidad.html" data-i18n="footer_privacy">Privacidad</a>
             </div>
             <div class="footer-links">
                 <h4 data-i18n="footer_resources">Recursos</h4>
@@ -1873,6 +1878,8 @@ const i18n = {
         dl_menus: "Los nombres de los menús cambian un poco según la marca.",
         dl_sha_title: "Comprobar el archivo (SHA-256)",
         dl_sha_desc: "Si el resultado de esta orden coincide con el código de tu descarga, el archivo ha llegado intacto.",
+        dl_privacy: 'El juego lee tus pasos y la app del móvil guarda una copia de la partida en la nube. <a href="privacidad.html">Qué datos usa y cómo borrarlos</a>.',
+        footer_privacy: "Privacidad",
     },
     en: {
         nav_concept: "Concept",
@@ -2030,6 +2037,8 @@ const i18n = {
         dl_menus: "Menu names vary slightly between brands.",
         dl_sha_title: "Check the file (SHA-256)",
         dl_sha_desc: "If the output of this command matches the code for your download, the file arrived intact.",
+        dl_privacy: 'The game reads your steps and the phone app keeps a copy of your game in the cloud. <a href="privacidad.html#english">What data it uses and how to delete it</a>.',
+        footer_privacy: "Privacy",
     }
 };
 
