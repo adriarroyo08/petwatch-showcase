@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacidad — PokemonPet</title>
+    <title>Privacidad — PokePet</title>
     <meta name="description" content="Qué datos usa el juego en el reloj y en el móvil, dónde se guardan y cómo borrarlos.">
     <link rel="canonical" href="https://pokepet.automatito.win/privacidad.html">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,9 +14,15 @@
         header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
         a { color: #FFD700; }
         :focus-visible { outline: 3px solid #FFD700; outline-offset: 3px; }
-        h1, h2, h3 { color: #fff; line-height: 1.25; }
+        h1, h2, h3, h4 { color: #fff; line-height: 1.25; }
         h1, #english h2 { font-size: 30px; margin: 12px 0; }
         h2, h3 { font-size: 20px; margin: 34px 0 8px; }
+        h4, article:not(#english) h3 { font-size: 17px; margin: 22px 0 6px; }
+        code { font-size: .9em; overflow-wrap: anywhere; }
+        .table { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+        th, td { border: 1px solid #444; padding: 6px 8px; text-align: left; vertical-align: top; }
+        @media (max-width: 480px) { table { font-size: 13px; } th, td { padding: 6px 5px; } }
         .summary { border: 1px solid rgba(255, 215, 0, .35); background: rgba(255, 215, 0, .08); border-radius: 12px; padding: 4px 20px; }
         #english { border-top: 1px solid #444; margin-top: 60px; padding-top: 40px; }
         li { margin-bottom: 6px; }
@@ -29,94 +35,220 @@
 </header>
 <main>
 <article>
-    <h1>Privacidad</h1>
-    <p>Revisado el 24 de diciembre de 2026 con el código de la versión 2026-12-01.</p>
+    <h1>Política de privacidad de PokePet</h1>
+    <p><strong>Última actualización:</strong> 29 de diciembre de 2026. Corresponde a la versión 11941 (móvil) y 11942 (reloj).</p>
 
+    <p>PokePet es un juego de mascota virtual, sin ánimo de lucro, con dos aplicaciones:</p>
+    <ul>
+        <li><strong>La del reloj (Wear OS).</strong> Funciona sola, sin cuenta y sin teléfono.</li>
+        <li><strong>La del móvil (Android).</strong> Es opcional y añade más modos de juego. Para usarla hay que entrar con correo y contraseña o como invitado, y guarda copias de la partida en la nube.</li>
+    </ul>
+
+    <h2>1. Lo principal</h2>
     <div class="summary">
         <ul>
-            <li>El juego no tiene anuncios, compras ni herramientas de analítica.</li>
-            <li>El reloj lee tus pasos y guarda la partida en el propio reloj.</li>
-            <li>La app del móvil es opcional. Pide entrar con correo o como invitado, y en los dos casos sube una copia de la partida a Firebase, de Google. Esa copia incluye el total de pasos acumulados en el juego.</li>
+            <li>No hay publicidad, compras ni herramientas de analítica o de informes de errores.</li>
+            <li>La aplicación no pide tu ubicación, tus contactos, tus fotos, el micrófono ni la cámara, y no lee el pulso.</li>
+            <li>El reloj cuenta tus pasos y guarda la partida en el propio reloj.</li>
+            <li><strong>Si usas la aplicación del móvil, tu partida se sube a un servidor de Google (Firebase), incluido el total de pasos acumulados en el juego.</strong> La subida es automática y ahora mismo no se puede desactivar.</li>
+            <li>Las dos aplicaciones descargan imágenes y datos del juego de servicios externos, que reciben tu dirección IP.</li>
         </ul>
     </div>
 
-    <h2>En el reloj</h2>
-    <ul>
-        <li><strong>Pasos.</strong> Con tu permiso de actividad física, lee el número de pasos del día para dar experiencia y abrir huevos. No lee el pulso ni la ubicación.</li>
-        <li><strong>Partida.</strong> Equipo, huevos, inventario, dinero del juego y progreso se guardan en el almacenamiento de la app.</li>
-        <li><strong>Notificaciones.</strong> Los avisos del juego se generan en el propio reloj. Puedes negar ese permiso.</li>
-    </ul>
+    <h2>2. En el reloj</h2>
+    <h3>Pasos</h3>
+    <p>Con tu permiso de actividad física (<code>ACTIVITY_RECOGNITION</code>), la aplicación recibe de Health Services, el servicio del propio reloj, el número de pasos del día. Sirve para dar experiencia a tu Pokémon, incubar huevos y avanzar otras partes del juego. Guarda el contador del día y el total acumulado desde que juegas.</p>
+    <p>Puedes negar el permiso o retirarlo en los ajustes del reloj. El juego sigue funcionando sin contar pasos.</p>
+    <h3>Partida</h3>
+    <p>Se guardan en el reloj: tus Pokémon (equipo, PC, guardería y huevos), Pokédex, inventario y bayas, dinero del juego, tienda, expediciones y aventuras, retos, logros, medallas, racha diaria, progreso y las fechas que el juego necesita para calcular el hambre, la recuperación y los premios.</p>
+    <p>También se guardan copias de las imágenes y los datos de especies que se han descargado, para que el juego funcione sin conexión.</p>
+    <h3>Avisos y vibración</h3>
+    <p>Las notificaciones (hambre, salud, eclosión y avisos del juego) las genera el reloj. El permiso <code>POST_NOTIFICATIONS</code> se puede negar. <code>VIBRATE</code> se usa para la respuesta táctil. <code>INTERNET</code> se usa para las descargas del apartado 5.</p>
 
-    <h2>Entre el reloj y el móvil</h2>
-    <p>Si instalas las dos apps, se pasan la partida y los pasos (los del día y el total) mediante Wearable Data Layer, el sistema de Google Play Services para relojes emparejados.</p>
+    <h2>3. Entre el reloj y el móvil</h2>
+    <p>Si instalas las dos aplicaciones, intercambian la partida mediante la <strong>Wearable Data Layer</strong> de Google Play Services: equipo, PC, guardería, huevos, Pokédex, inventario, dinero, tienda, retos, logros y los pasos (los del día y el total). El móvil envía al reloj las órdenes de lo que haces en él, y la copia que pides restaurar.</p>
+    <p>Los datos van por Bluetooth o, cuando los dos aparatos no están al alcance, <strong>pasan por servidores de Google</strong>, que según Google los transmiten cifrados de extremo a extremo.</p>
 
-    <h2>En el móvil y en la nube</h2>
-    <p>Para entrar en la app del móvil hay que elegir una de estas opciones, que gestiona Firebase Authentication:</p>
+    <h2>4. En el móvil y en la nube</h2>
+    <h3>Cuenta</h3>
+    <p>La cuenta la gestiona <strong>Firebase Authentication</strong>, de Google. Al abrir la aplicación del móvil eliges una de estas dos opciones:</p>
     <ul>
-        <li><strong>Cuenta con correo y contraseña.</strong> Firebase guarda el correo y gestiona la contraseña. La app pone como nombre de la cuenta la parte del correo anterior a la @.</li>
+        <li><strong>Correo y contraseña.</strong> Firebase guarda tu correo y un identificador de cuenta, y gestiona la contraseña. La aplicación pone como nombre de la cuenta la parte del correo anterior a la <code>@</code>; si cambias tu nombre de entrenador en el perfil, ese pasa a ser el nombre de la cuenta.</li>
         <li><strong>Invitado.</strong> Firebase crea un identificador anónimo, sin correo.</li>
     </ul>
-    <p>Con la sesión iniciada y el reloj conectado, la app sube sola una copia de la partida a Cloud Firestore, también de Google. También puedes guardar partidas a mano en tres ranuras. La copia lleva tu equipo, huevos, inventario, dinero del juego, logros, progreso, total de pasos acumulados, fecha de la copia y el identificador de tu cuenta.</p>
-
-    <h2>Servicios externos</h2>
-    <p>Las apps descargan imágenes y datos del juego de <code>pokeapi.co</code>, <code>raw.githubusercontent.com</code> (GitHub) y <code>play.pokemonshowdown.com</code>. No les mandan tu partida, tus pasos ni tu cuenta, pero, como en cualquier conexión, esos servicios y los de Google reciben tu dirección IP y aplican sus propias políticas. La de Firebase está en <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
-
-    <h2>Copia de seguridad de Android</h2>
-    <p>Si la tienes activada en tu dispositivo, Android puede incluir los datos de las apps en la copia de tu cuenta de Google. Se controla en los ajustes del sistema.</p>
-
-    <h2>Cómo borrar tus datos</h2>
+    <p>Según la <a href="https://firebase.google.com/docs/android/play-data-disclosure">documentación de Firebase</a>, su biblioteca recoge además por su cuenta la dirección IP (para la seguridad y para impedir abusos al registrarse y al entrar), el identificador de la aplicación en Firebase y datos técnicos como la versión de la biblioteca y la plataforma.</p>
+    <h3>Copias de la partida</h3>
+    <p>Las guarda <strong>Cloud Firestore</strong>, de Google, y las reglas del servidor solo dejan leerlas y escribirlas a tu cuenta.</p>
     <ul>
-        <li><strong>En el reloj y en el móvil:</strong> desinstala la app o borra sus datos en los ajustes.</li>
-        <li><strong>Partidas guardadas a mano en la nube:</strong> bórralas en el perfil de la app del móvil.</li>
-        <li><strong>Copia automática y cuenta:</strong> la app todavía no tiene un botón para borrarlas, y desinstalarla no las elimina. Para pedirlo, <a href="https://github.com/adriarroyo08/petwatch-showcase/issues">abre una incidencia en GitHub</a>. Es una página pública: no escribas allí tu correo ni otros datos personales.</li>
+        <li><strong>Automática.</strong> Con la sesión iniciada, la aplicación sube una copia al conectar con el reloj y después de sincronizar. No tiene interruptor: también ocurre si has entrado como invitado.</li>
+        <li><strong>A mano.</strong> Puedes guardar en tres ranuras y borrarlas desde el perfil.</li>
     </ul>
+    <p>Cada copia lleva el equipo, el PC, la guardería, los huevos, la Pokédex, el inventario, las bayas, el dinero del juego, la tienda, las cargas del Orbe Teracristal, las derrotas que desbloquean hábitats, los logros cobrados, la lista de premios ganados en el móvil que el reloj ya te ha entregado (para que restaurar una copia no te los dé dos veces), <strong>el total de pasos acumulados</strong>, la fecha de la copia y el identificador de tu cuenta.</p>
+    <h3>Lo que se queda en el teléfono</h3>
+    <p>El progreso de los modos de juego del móvil (liga, aventuras, hábitat, roguelike, tower defense, incubadora), tu nombre y avatar de entrenador, el idioma, las operaciones que el reloj aún no ha confirmado y las cachés de imágenes y de Firebase.</p>
+    <p>El único permiso que declara la aplicación es <code>INTERNET</code>. Sus bibliotecas añaden dos técnicos: consultar el estado de la red (<code>ACCESS_NETWORK_STATE</code>) y leer la configuración de los servicios de Google (<code>READ_GSERVICES</code>).</p>
+
+    <h2>5. Servicios externos</h2>
+    <p>Las imágenes y algunos datos del juego no van dentro de la aplicación y se descargan al jugar:</p>
+    <div class="table"><table>
+        <thead><tr><th>Servicio</th><th>Quién se conecta</th><th>Para qué</th></tr></thead>
+        <tbody>
+            <tr><td><code>pokeapi.co</code></td><td>Reloj y móvil</td><td>Datos de especies y movimientos</td></tr>
+            <tr><td><code>raw.githubusercontent.com</code> (GitHub), repositorio <code>PokeAPI/sprites</code></td><td>Reloj y móvil</td><td>Imágenes</td></tr>
+            <tr><td><code>raw.githubusercontent.com</code>, repositorios <code>msikma/pokesprite</code>, <code>pagefaultgames/pokerogue</code> y <code>PMDCollab/SpriteCollab</code></td><td>Móvil</td><td>Imágenes</td></tr>
+            <tr><td><code>play.pokemonshowdown.com</code> (Pokémon Showdown)</td><td>Reloj y móvil</td><td>Imágenes de personajes y Pokémon</td></tr>
+        </tbody>
+    </table></div>
+    <p>No les enviamos tu partida, tus pasos ni tu cuenta. Como en cualquier descarga, reciben tu dirección IP y los datos técnicos de la petición (que pueden incluir el modelo del aparato y la versión de Android), saben qué imagen o ficha pides y aplican sus propias políticas de privacidad.</p>
+
+    <h2>6. Copia de seguridad de Android</h2>
+    <p>Si la tienes activada, Android puede incluir datos de las aplicaciones en la copia de tu cuenta de Google o pasarlos a un aparato nuevo. Se controla en los ajustes del sistema.</p>
+    <ul>
+        <li><strong>Reloj:</strong> solo entra la partida; las imágenes y datos descargados quedan fuera.</li>
+        <li><strong>Móvil:</strong> puede entrar todo lo que la aplicación guarda en el teléfono, incluidos la sesión iniciada y la caché de las copias de la nube.</li>
+    </ul>
+
+    <h2>7. Cuánto se conservan y cómo se borran</h2>
+    <p>No hay un plazo de caducidad: las copias y la cuenta se conservan hasta que las borras.</p>
+    <p><strong>Cuenta y copias en la nube.</strong> En la aplicación del móvil, abre <strong>Perfil → «Borrar mi cuenta y mis datos»</strong>. Borra la copia automática, las tres ranuras, la cuenta de Firebase y los datos que la aplicación guarda en el teléfono. Hace falta conexión, y si entraste con correo hace un rato te pedirá la contraseña. Con una cuenta de invitado puede que Firebase no deje eliminar el identificador anónimo: en ese caso se borran igualmente las copias y el identificador queda sin datos.</p>
+    <p>Cerrar sesión o desinstalar la aplicación <strong>no</strong> borra lo que hay en la nube. Si eres invitado, borra tus datos desde Perfil <strong>antes</strong> de cerrar sesión o desinstalar, porque después no podrás volver a entrar en esa cuenta.</p>
+    <p><strong>La partida del reloj no se borra desde el móvil.</strong> Para borrarla, desinstala la aplicación del reloj o borra sus datos en los ajustes. Si después de borrar la cuenta vuelves a entrar en el móvil con el reloj conectado, su partida se vuelve a subir.</p>
+    <p><strong>Datos en el teléfono o en el reloj.</strong> Desinstalar la aplicación o borrar sus datos en los ajustes los elimina de ese aparato. Las copias de seguridad de Android se borran desde tu cuenta de Google.</p>
+    <p>No se ofrece un correo de contacto: los datos se borran desde la propia aplicación.</p>
+
+    <h2>8. Menores</h2>
+    <p>La aplicación no tiene publicidad, compras ni funciones para comunicarse con otras personas, y no pregunta la edad.</p>
+
+    <h2>9. Cambios</h2>
+    <p>Si esta política cambia, se actualiza la fecha de arriba.</p>
+
+    <h2>Anexo: dónde se guarda cada cosa</h2>
+    <p>Los nombres técnicos sirven para contrastar este texto con el código.</p>
+    <div class="table"><table>
+        <thead><tr><th>Dónde</th><th>Nombre</th><th>Qué hay</th></tr></thead>
+        <tbody>
+            <tr><td>Reloj</td><td><code>pokemon_pet</code></td><td>La partida, incluidos los pasos</td></tr>
+            <tr><td>Reloj</td><td><code>pokemon_database</code></td><td>Datos de especies descargados</td></tr>
+            <tr><td>Reloj y móvil</td><td><code>restauraciones</code></td><td>Orden de las restauraciones de copias</td></tr>
+            <tr><td>Móvil</td><td><code>gym_league_progress</code>, <code>deoxys_progress</code>, <code>fossil_progress</code>, <code>regi_progress</code>, <code>roguelike_partida</code>, <code>td_progress</code></td><td>Progreso de cada modo de juego</td></tr>
+            <tr><td>Móvil</td><td><code>habitat_prefs</code>, <code>habitat_database</code>, <code>incubator_state</code>, <code>pokecubo_prefs</code>, <code>pp_regen</code></td><td>Hábitat, incubadora, Pokécubos y recuperación de PP</td></tr>
+            <tr><td>Móvil</td><td><code>profile_prefs</code></td><td>Nombre y avatar de entrenador</td></tr>
+            <tr><td>Móvil</td><td><code>gastos_movil</code></td><td>Objetos gastados que el reloj aún no ha confirmado</td></tr>
+            <tr><td>Móvil</td><td><code>borrado_cuenta</code></td><td>Que queda pendiente vaciar la aplicación tras borrar la cuenta</td></tr>
+            <tr><td>Firestore</td><td><code>game_backups</code>, <code>game_saves</code></td><td>Copia automática y ranuras; una copia grande se parte en varios documentos</td></tr>
+        </tbody>
+    </table></div>
+    <p>Campos de cada copia en la nube: <code>teamJson</code>, <code>pcJson</code>, <code>daycareJson</code>, <code>eggsJson</code>, <code>pokedexIds</code>, <code>inventoryJson</code>, <code>berriesJson</code>, <code>trainingInventoryJson</code>, <code>money</code>, <code>activeIndex</code>, <code>shopStateJson</code>, <code>teraOrbCharges</code>, <code>typeDefeatsJson</code>, <code>legendaryDefeats</code>, <code>claimedAchievements</code>, <code>premiosJson</code> (los recibos de los premios del móvil ya entregados: un código por premio, sin datos tuyos), <code>totalStepsWalked</code>, <code>backupTimestamp</code>, <code>backupVersion</code> y <code>slotName</code>.</p>
 
     <h2>Esta web</h2>
     <p>No usa cookies propias ni analítica. Si cambias de idioma, tu navegador recuerda la elección. Las imágenes animadas se cargan desde GitHub y la web pasa por Cloudflare, así que ambos reciben tu dirección IP.</p>
 </article>
 
 <article id="english" lang="en">
-    <h2>Privacy</h2>
-    <p>Reviewed on 24 December 2026 against the code of version 2026-12-01.</p>
+    <h2>PokePet privacy policy</h2>
+    <p><strong>Last updated:</strong> 29 December 2026. It applies to version 11941 (phone) and 11942 (watch).</p>
 
+    <p>PokePet is a non-profit virtual pet game with two apps:</p>
+    <ul>
+        <li><strong>The watch app (Wear OS).</strong> It works on its own, with no account and no phone.</li>
+        <li><strong>The phone app (Android).</strong> It is optional and adds more game modes. To use it you have to sign in with email and password or as a guest, and it keeps copies of your game in the cloud.</li>
+    </ul>
+
+    <h3>1. The essentials</h3>
     <div class="summary">
         <ul>
-            <li>The game has no ads, purchases or analytics tools.</li>
-            <li>The watch reads your steps and stores your game on the watch itself.</li>
-            <li>The phone app is optional. It asks you to sign in with email or as a guest, and either way it uploads a copy of your game to Google's Firebase. That copy includes your total steps counted in the game.</li>
+            <li>There are no ads, purchases, analytics tools or error-reporting tools.</li>
+            <li>The app does not ask for your location, contacts, photos, microphone or camera, and does not read your heart rate.</li>
+            <li>The watch counts your steps and stores your game on the watch itself.</li>
+            <li><strong>If you use the phone app, your game is uploaded to a Google server (Firebase), including the total steps counted in the game.</strong> The upload is automatic and at the moment it cannot be turned off.</li>
+            <li>Both apps download game images and data from external services, which receive your IP address.</li>
         </ul>
     </div>
 
-    <h3>On the watch</h3>
-    <ul>
-        <li><strong>Steps.</strong> With your physical activity permission, it reads your daily step count to award experience and hatch eggs. It does not read your heart rate or location.</li>
-        <li><strong>Your game.</strong> Team, eggs, inventory, in-game money and progress are kept in the app's storage.</li>
-        <li><strong>Notifications.</strong> Game alerts are generated on the watch itself. You can deny that permission.</li>
-    </ul>
+    <h3>2. On the watch</h3>
+    <h4>Steps</h4>
+    <p>With your physical activity permission (<code>ACTIVITY_RECOGNITION</code>), the app receives your daily step count from Health Services, the watch's own service. It is used to give your Pokémon experience, hatch eggs and advance other parts of the game. It stores the count for the day and the total since you started playing.</p>
+    <p>You can deny the permission or withdraw it in the watch settings. The game keeps working without counting steps.</p>
+    <h4>Your game</h4>
+    <p>The watch stores: your Pokémon (team, PC, day care and eggs), Pokédex, inventory and berries, in-game money, shop, expeditions and adventures, challenges, achievements, medals, daily streak, progress and the dates the game needs to work out hunger, recovery and prizes.</p>
+    <p>It also stores copies of the images and species data that have been downloaded, so that the game works offline.</p>
+    <h4>Alerts and vibration</h4>
+    <p>Notifications (hunger, health, hatching and game alerts) are generated by the watch. The <code>POST_NOTIFICATIONS</code> permission can be denied. <code>VIBRATE</code> is used for haptic feedback. <code>INTERNET</code> is used for the downloads in section 5.</p>
 
-    <h3>Between the watch and the phone</h3>
-    <p>If you install both apps, they exchange your game and your steps (today's and the total) through Wearable Data Layer, the Google Play Services system for paired watches.</p>
+    <h3>3. Between the watch and the phone</h3>
+    <p>If you install both apps, they exchange your game through the Google Play Services <strong>Wearable Data Layer</strong>: team, PC, day care, eggs, Pokédex, inventory, money, shop, challenges, achievements and steps (today's and the total). The phone sends the watch the orders for what you do on it, and the copy you ask to restore.</p>
+    <p>The data travels over Bluetooth or, when the two devices are out of range, <strong>goes through Google's servers</strong>, which according to Google transmit it with end-to-end encryption.</p>
 
-    <h3>On the phone and in the cloud</h3>
-    <p>To use the phone app you have to choose one of these options, handled by Firebase Authentication:</p>
+    <h3>4. On the phone and in the cloud</h3>
+    <h4>Account</h4>
+    <p>The account is handled by Google's <strong>Firebase Authentication</strong>. When you open the phone app you choose one of these two options:</p>
     <ul>
-        <li><strong>Email and password account.</strong> Firebase stores the email and handles the password. The app sets the account name to the part of the email before the @.</li>
+        <li><strong>Email and password.</strong> Firebase stores your email and an account identifier, and handles the password. The app sets the account name to the part of the email before the <code>@</code>; if you change your trainer name in your profile, that becomes the account name.</li>
         <li><strong>Guest.</strong> Firebase creates an anonymous identifier, with no email.</li>
     </ul>
-    <p>While you are signed in and the watch is connected, the app automatically uploads a copy of your game to Cloud Firestore, also from Google. You can also save games manually in three slots. The copy contains your team, eggs, inventory, in-game money, achievements, progress, total steps, the date of the copy and your account identifier.</p>
-
-    <h3>External services</h3>
-    <p>The apps download game images and data from <code>pokeapi.co</code>, <code>raw.githubusercontent.com</code> (GitHub) and <code>play.pokemonshowdown.com</code>. They do not send them your game, steps or account but, as with any connection, those services and Google's receive your IP address and apply their own policies. Firebase's is at <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
-
-    <h3>Android backup</h3>
-    <p>If it is turned on for your device, Android may include app data in your Google account backup. You control this in the system settings.</p>
-
-    <h3>How to delete your data</h3>
+    <p>According to the <a href="https://firebase.google.com/docs/android/play-data-disclosure">Firebase documentation</a>, its library also collects on its own the IP address (for security and to prevent abuse when registering and signing in), the app's identifier in Firebase and technical data such as the library version and the platform.</p>
+    <h4>Copies of your game</h4>
+    <p>They are stored in Google's <strong>Cloud Firestore</strong>, and the server rules only let your account read and write them.</p>
     <ul>
-        <li><strong>On the watch and the phone:</strong> uninstall the app or clear its data in settings.</li>
-        <li><strong>Games saved manually in the cloud:</strong> delete them from your profile in the phone app.</li>
-        <li><strong>Automatic copy and account:</strong> the app does not have a button to delete them yet, and uninstalling does not remove them. To request it, <a href="https://github.com/adriarroyo08/petwatch-showcase/issues">open an issue on GitHub</a>. That page is public: do not post your email or other personal data there.</li>
+        <li><strong>Automatic.</strong> While you are signed in, the app uploads a copy when it connects to the watch and after syncing. There is no switch for it: it also happens if you signed in as a guest.</li>
+        <li><strong>Manual.</strong> You can save in three slots and delete them from your profile.</li>
     </ul>
+    <p>Each copy contains the team, PC, day care, eggs, Pokédex, inventory, berries, in-game money, shop, Tera Orb charges, the defeats that unlock habitats, claimed achievements, the list of prizes won on the phone that the watch has already given you (so that restoring a copy does not give them to you twice), <strong>the total steps counted</strong>, the date of the copy and your account identifier.</p>
+    <h4>What stays on the phone</h4>
+    <p>Your progress in the phone's game modes (league, adventures, habitat, roguelike, tower defense, incubator), your trainer name and avatar, the language, the operations the watch has not yet confirmed, and the image and Firebase caches.</p>
+    <p>The only permission the app declares is <code>INTERNET</code>. Its libraries add two technical ones: checking the network state (<code>ACCESS_NETWORK_STATE</code>) and reading the Google services configuration (<code>READ_GSERVICES</code>).</p>
+
+    <h3>5. External services</h3>
+    <p>The images and some game data are not included in the app and are downloaded as you play:</p>
+    <div class="table"><table>
+        <thead><tr><th>Service</th><th>Who connects</th><th>What for</th></tr></thead>
+        <tbody>
+            <tr><td><code>pokeapi.co</code></td><td>Watch and phone</td><td>Species and move data</td></tr>
+            <tr><td><code>raw.githubusercontent.com</code> (GitHub), <code>PokeAPI/sprites</code> repository</td><td>Watch and phone</td><td>Images</td></tr>
+            <tr><td><code>raw.githubusercontent.com</code>, <code>msikma/pokesprite</code>, <code>pagefaultgames/pokerogue</code> and <code>PMDCollab/SpriteCollab</code> repositories</td><td>Phone</td><td>Images</td></tr>
+            <tr><td><code>play.pokemonshowdown.com</code> (Pokémon Showdown)</td><td>Watch and phone</td><td>Character and Pokémon images</td></tr>
+        </tbody>
+    </table></div>
+    <p>We do not send them your game, your steps or your account. As with any download, they receive your IP address and the technical data of the request (which may include the device model and the Android version), they know which image or entry you ask for, and they apply their own privacy policies.</p>
+
+    <h3>6. Android backup</h3>
+    <p>If it is turned on, Android may include app data in your Google account backup or move it to a new device. You control this in the system settings.</p>
+    <ul>
+        <li><strong>Watch:</strong> only your game is included; downloaded images and data are left out.</li>
+        <li><strong>Phone:</strong> everything the app stores on the phone may be included, among it the signed-in session and the cache of the cloud copies.</li>
+    </ul>
+
+    <h3>7. How long data is kept and how to delete it</h3>
+    <p>There is no expiry period: the copies and the account are kept until you delete them.</p>
+    <p><strong>Account and copies in the cloud.</strong> In the phone app, open <strong>Profile → “Delete my account and data”</strong>. It deletes the automatic copy, the three slots, the Firebase account and the data the app stores on the phone. It needs a connection, and if you signed in with email a while ago it will ask for your password. With a guest account, Firebase may not allow the anonymous identifier to be removed: in that case the copies are deleted all the same and the identifier is left with no data.</p>
+    <p>Signing out or uninstalling the app does <strong>not</strong> delete what is in the cloud. If you are a guest, delete your data from your profile <strong>before</strong> you sign out or uninstall, because afterwards you will not be able to get back into that account.</p>
+    <p><strong>The game on your watch is not deleted from the phone.</strong> To delete it, uninstall the watch app or clear its data in settings. If, after deleting the account, you sign in on the phone again with the watch connected, its game is uploaded again.</p>
+    <p><strong>Data on the phone or the watch.</strong> Uninstalling the app or clearing its data in settings removes it from that device. Android backups are deleted from your Google account.</p>
+    <p>No contact email is offered: data is deleted from the app itself.</p>
+
+    <h3>8. Children</h3>
+    <p>The app has no ads, purchases or features for communicating with other people, and does not ask your age.</p>
+
+    <h3>9. Changes</h3>
+    <p>If this policy changes, the date above is updated.</p>
+
+    <h3>Annex: where each thing is stored</h3>
+    <p>The technical names are there so this text can be checked against the code.</p>
+    <div class="table"><table>
+        <thead><tr><th>Where</th><th>Name</th><th>What it holds</th></tr></thead>
+        <tbody>
+            <tr><td>Watch</td><td><code>pokemon_pet</code></td><td>Your game, including steps</td></tr>
+            <tr><td>Watch</td><td><code>pokemon_database</code></td><td>Downloaded species data</td></tr>
+            <tr><td>Watch and phone</td><td><code>restauraciones</code></td><td>Order of copy restores</td></tr>
+            <tr><td>Phone</td><td><code>gym_league_progress</code>, <code>deoxys_progress</code>, <code>fossil_progress</code>, <code>regi_progress</code>, <code>roguelike_partida</code>, <code>td_progress</code></td><td>Progress in each game mode</td></tr>
+            <tr><td>Phone</td><td><code>habitat_prefs</code>, <code>habitat_database</code>, <code>incubator_state</code>, <code>pokecubo_prefs</code>, <code>pp_regen</code></td><td>Habitat, incubator, Poké Cubes and PP recovery</td></tr>
+            <tr><td>Phone</td><td><code>profile_prefs</code></td><td>Trainer name and avatar</td></tr>
+            <tr><td>Phone</td><td><code>gastos_movil</code></td><td>Spent items the watch has not yet confirmed</td></tr>
+            <tr><td>Phone</td><td><code>borrado_cuenta</code></td><td>That the app still has to be emptied after the account was deleted</td></tr>
+            <tr><td>Firestore</td><td><code>game_backups</code>, <code>game_saves</code></td><td>Automatic copy and slots; a large copy is split into several documents</td></tr>
+        </tbody>
+    </table></div>
+    <p>Fields in each cloud copy: <code>teamJson</code>, <code>pcJson</code>, <code>daycareJson</code>, <code>eggsJson</code>, <code>pokedexIds</code>, <code>inventoryJson</code>, <code>berriesJson</code>, <code>trainingInventoryJson</code>, <code>money</code>, <code>activeIndex</code>, <code>shopStateJson</code>, <code>teraOrbCharges</code>, <code>typeDefeatsJson</code>, <code>legendaryDefeats</code>, <code>claimedAchievements</code>, <code>premiosJson</code> (the receipts of the phone prizes already delivered: one code per prize, with no data of yours), <code>totalStepsWalked</code>, <code>backupTimestamp</code>, <code>backupVersion</code> and <code>slotName</code>.</p>
 
     <h3>This website</h3>
     <p>It uses no cookies of its own and no analytics. If you change the language, your browser remembers your choice. Animated images load from GitHub and the site goes through Cloudflare, so both receive your IP address.</p>
